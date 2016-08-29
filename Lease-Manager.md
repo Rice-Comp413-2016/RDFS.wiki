@@ -65,5 +65,9 @@ Note: whoever handles writes and closing of files must interact with the lease m
 NameNode remove f’s lease (other writer can now obtain the lease for writing to f).
 NameNode commit changes to edit log.
 
+**Question**
+- How does the lease manager interact with the DataNode
+ - Can a DataNode request a lease, or does a client have to request a lease. 
+
 
 
