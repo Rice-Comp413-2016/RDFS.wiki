@@ -13,7 +13,7 @@ The NameNode responds by providing:
 * rolling upgrade info
 * block report lease ID, if requested
 
-** Use cases **
+**Use cases**
 
 A DataNode sends a Heartbeat
 * NameNodeRpcServer receives the Heartbeat
