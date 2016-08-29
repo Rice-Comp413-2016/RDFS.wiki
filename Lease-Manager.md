@@ -23,5 +23,14 @@ Whenever a client application tries to write data into an existing file, we must
 - Client A has a lease on file F and closes file F
   - Revoke the lease 
 
+- Client A renews its lease
+  - All files that Client A has a lease for will have that lease renewed
+     - There could be 0 or 1 files 
+
+General protocols and restrictions
+
+- The default time that a lease will expire if not explicitly renewed is 1 minute 
+
+
 
 
