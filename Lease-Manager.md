@@ -4,6 +4,8 @@ Whenever a client application tries to write data into an existing file, we must
 
 Use cases and protocols: 
 
+Note: whoever handles writes and closing of files must interact with the lease manager (see below for outlines of those interactions)  
+
 - Client A writes to some file F
   - The lease for file F is currently given to some Client B
      - Reject Client A's write request
@@ -11,12 +13,10 @@ Use cases and protocols:
   - The lease for file F is not taken
      - Grant the lease to Client A and allow the write to happen 
 
-- Client A renews its lease on file F
-  - Client A did not have a lease on the file in the first place
-     - Is this possible, how is it handled? 
-  - Client A had a lease, and its timer is now reset
+- Client A renews its leases (who handles this call?)
+  - For all files which Client A has a lease for, reset its timer 
 
-- Client A has a lease on file F and it has been time T since it renewed the lease
+- Client A has a lease on file F and it has been time T since it renewed the lease (periodic checking of leases done by the namenode discovers that its been time T) 
   - If T >= to some hard threshold
      - Revoke the lease client A had for file F and close file F (or all files that were leased by A)
   - If T >= to some soft threshold
@@ -35,7 +35,7 @@ General protocols and restrictions
 
 - The default time that a lease will takeable if not explicitly renewed is 1 minute 
 - The default time that a lease will expire and the file will be closed is 1 hour 
-- Every 2 seconds, check all leases to see whether any of their thresholds have expired 
+- Every 2 seconds, some thread will check all leases to see whether any of their thresholds have expired 
 
 Lease Recovery and interactions with other modules
 
