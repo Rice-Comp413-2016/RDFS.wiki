@@ -41,6 +41,18 @@ Lease Recovery and interactions with other modules
 
 - 
 
+General:
+- Algorithm to recover a lease for a file F ( http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/)
+  - Get the DataNodes which contain the last block of f.
+  - Assign one of the DataNodes as the primary DataNode p.
+  - p obtains a new generation stamp from the NameNode.
+  - p gets the block info from each DataNode.
+  - p computes the minimum block length.
+  - p updates the DataNodes, which have a valid generation  stamp, with the new generation stamp and the minimum     block length.
+  - p acknowledges the NameNode the update results.
+  - NameNode updates the BlockInfo.
+NameNode remove f’s lease (other writer can now obtain the lease for writing to f).
+NameNode commit changes to edit log.
 
 
 
