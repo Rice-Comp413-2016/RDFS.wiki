@@ -2,6 +2,20 @@ Lease Manager:
 
 Whenever a client application tries to write data into an existing file, we must check whether another client is currently writing data to the same file. If this is the case, then we reject their write. If this is not the case then we grant the client the right to write, and this grant is called a lease. This client will have the right to write as long as the lease has not expired, or the file was closed (in which case the lease is considered 'expired'). The client must refresh the lease as long as they want it.
 
+Main methods provided by LeaseManager:
+- renewLeases(holder) : renews all leases owned by holder
+- addLease(holder, path) : adds a lease owned by holder for the file path
+- removeLease(holder, path) : removes the lease owned by holder for the file path 
+- removeAllLeases(holder) : removes all leases owned by holder 
+- renewAllLeases() : renew all leases managed by this subsystem
+- methods provided by Lease
+ - renew()
+ - expiredHardLimit()
+ - expiredSoftLimit()
+ - getPath()
+ - getHolder()
+ - changeLease(src, dest) : change the path of the lease 
+
 Use cases and protocols: 
 
 Note: whoever handles writes and closing of files must interact with the lease manager (see below for outlines of those interactions)  
