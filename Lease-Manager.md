@@ -17,9 +17,11 @@ Use cases and protocols:
   - Client A had a lease, and its timer is now reset
 
 - Client A has a lease on file F and it has been time T since it renewed the lease
-  - If T >= to some threshold
-     - Revoke the lease client A had for file F
-  - If T < some threshold
+  - If T >= to some hard threshold
+     - Revoke the lease client A had for file F and close file F (or all files that were leased by A)
+  - If T >= to some soft threshold
+     - Allow the lease to be taken, but leave the file open 
+  - If T < some soft threshold
      - Do nothing 
 
 - Client A has a lease on file F and closes file F
@@ -27,11 +29,17 @@ Use cases and protocols:
 
 - Client A renews its lease
   - All files that Client A has a lease for will have that lease renewed
-     - There could be 0 or 1 files 
+     - There could be 0 or n files -- all files leases' will be renewed 
 
 General protocols and restrictions
 
-- The default time that a lease will expire if not explicitly renewed is 1 minute 
+- The default time that a lease will takeable if not explicitly renewed is 1 minute 
+- The default time that a lease will expire and the file will be closed is 1 hour 
+- Every 2 seconds, check all leases to see whether any of their thresholds have expired 
+
+Lease Recovery and interactions with other modules
+
+- 
 
 
 
