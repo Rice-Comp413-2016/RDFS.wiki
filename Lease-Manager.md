@@ -7,5 +7,5 @@ Whenever a client application tries to write data into an existing file, we must
      - Reject Client A's request
          - Q: Does or can write return false? 
   - The lease for file F is not taken
-     - Grant the lease to Client A 
+     - Grant the lease to Client A and allow the write to happen 
 
