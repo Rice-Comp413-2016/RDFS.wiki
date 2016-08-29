@@ -13,9 +13,6 @@ Note: whoever handles writes and closing of files must interact with the lease m
   - The lease for file F is not taken
      - Grant the lease to Client A and allow the write to happen 
 
-- Client A renews its leases (who handles this call?)
-  - For all files which Client A has a lease for, reset its timer 
-
 - Client A has a lease on file F and it has been time T since it renewed the lease (periodic checking of leases done by the namenode discovers that its been time T) 
   - If T >= to some hard threshold
      - Revoke the lease client A had for file F and close file F (or all files that were leased by A)
@@ -27,8 +24,8 @@ Note: whoever handles writes and closing of files must interact with the lease m
 - Client A has a lease on file F and closes file F
   - Revoke the lease 
 
-- Client A renews its lease
-  - All files that Client A has a lease for will have that lease renewed
+- Client A renews its leases
+  - All files that Client A has a lease for will have that lease renewed (its timer will be reset)
      - There could be 0 or n files -- all files leases' will be renewed 
 
 General protocols and restrictions
