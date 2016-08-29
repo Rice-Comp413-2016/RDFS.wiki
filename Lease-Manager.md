@@ -39,7 +39,7 @@ General protocols and restrictions
 
 Lease Recovery and interactions with other modules
 
-- 
+- How does the lease manager and recovering a lease interact with the block manager and recovering a block? (see link below for some info) 
 
 General:
 - Algorithm to recover a lease for a file F ( http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/)
