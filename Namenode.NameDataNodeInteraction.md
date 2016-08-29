@@ -1,5 +1,7 @@
 Name and data node interaction
 
+Authors: Peter, Nich, Abhishek
+
 Namespace manager:
 
 https://issues.apache.org/jira/browse/HADOOP-1687
