@@ -14,9 +14,14 @@ Whenever a client application tries to write data into an existing file, we must
      - Is this possible, how is it handled? 
   - Client A had a lease, and its timer is now reset
 
-- Client A had a lease on file F and it has been time T since it renewed the lease
+- Client A has a lease on file F and it has been time T since it renewed the lease
   - If T >= to some threshold
      - Revoke the lease client A had for file F
   - If T < some threshold
      - Do nothing 
+
+- Client A has a lease on file F and closes file F
+  - Revoke the lease 
+
+
 
