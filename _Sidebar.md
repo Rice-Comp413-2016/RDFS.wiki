@@ -4,19 +4,19 @@
 
  * Documentation
 
-  * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
+   * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
 
-  * [Checkpointing and Snapshots](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checkpointing-and-Snapshots)
+   * [Checkpointing and Snapshots](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checkpointing-and-Snapshots)
 
-  * [Heartbeat Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeat-Manager)
+   * [Heartbeat Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeat-Manager)
 
-  * [Lease Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Lease-Manager)
+   * [Lease Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Lease-Manager)
 
-  * [NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode)
+   * [NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode)
 
-  * [Namespace Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Namespace-Manager)
+   * [Namespace Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Namespace-Manager)
 
-  * [Operation Log](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
+   * [Operation Log](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
 
- * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
+   * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
 
