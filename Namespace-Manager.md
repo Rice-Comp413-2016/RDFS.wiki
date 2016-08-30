@@ -1,3 +1,2 @@
-Namespace Manager 
-
-The namespace manager. 
+# Namespace Manager 
+## Overview
