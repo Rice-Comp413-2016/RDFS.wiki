@@ -38,3 +38,5 @@ A DataNode fails to send a Heartbeat
  * removes dead DataNodes from the DatanodeManager
   * a DataNode is dead if a Heartbeat hasn't been received for heartbeatExpireInterval
  * if a storage failed, removes blocks associated with the storage from BlockManager
+
+## Questions
