@@ -9,6 +9,20 @@
 * journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
 
 # Main methods
-- EditLogInputStream
-  - adfs
+- EditLogInputStream 
+  - Reads edits/operations from a file
+  - A file can be on the disk or a url
+  - scan and validate the file
+  - get next operations
+  - get transection id for each operation
+- EditLogOutputStream 
+ - Writes edits/operations to a file
+ - Init file object, output buffers, write headers
+ - Flush and sync all contents from butter to fp
+ - Format of a transection
+   - the opcode (byte)
+   - the transaction id (long)
+   - the actual Writables for the transaction
+   
+
 
