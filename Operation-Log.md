@@ -21,7 +21,7 @@
  - Writes edits/operations to a file
  - Init file object, output buffers, write headers
  - Flush and sync all contents from butter to fp
- - Format of a transection
+ - Format of a transaction
     - the opcode (byte)
     - the transaction id (long)
     - the actual Writables for the transaction
@@ -45,6 +45,7 @@
 
 # Questions:
 - How does FSEditLog interact with namenode? 
+- How are operations added to the journal?  
    
 
 
