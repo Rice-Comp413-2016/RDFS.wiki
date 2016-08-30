@@ -9,5 +9,6 @@
 * journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
 
 # Main methods
-- 
+- EditLogInputStream
+  - adfs
 
