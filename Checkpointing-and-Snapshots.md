@@ -1,5 +1,3 @@
-# Checkpointing and Snapshots
-
 ## Overview
 The NameNode is "responsible for storing the HDFS namespace, including the
 directory tree, file permissions, and the mapping of files to block IDs. It’s
