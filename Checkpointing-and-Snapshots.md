@@ -8,8 +8,8 @@ stable storage for fault tolerance. The filesystem metadata is stored in two
 different constructs: "
 
 ### fsimage
-* Represents a point-in-time snapshot of the FS's metadata
-* efficient to read, but unsuitable for making small inremental updates, since
+* represents a point-in-time copy of the FS's metadata
+* efficient to read, but unsuitable for making small incremental updates, since
   it is on disk
 
 ### editlog
