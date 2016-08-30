@@ -1,5 +1,7 @@
 Whenever a client application tries to write data into an existing file, we must check whether another client is currently writing data to the same file. If this is the case, then we reject their write. If this is not the case then we grant the client the right to write, and this grant is called a lease. This client will have the right to write as long as the lease has not expired, or the file was closed (in which case the lease is considered 'expired'). The client must refresh the lease as long as they want it.
 
+Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thread that periodically examines the leases and determines which have expired is created during NameNode initiation in the FSNamesystem.java method activate(). Leases are kept in a TreeMap data structure that enables the mapping of path names to leases and clients to leases.
+
 **Main methods provided by LeaseManager**:
 - renewLeases(holder) : renews all leases owned by holder
 - addLease(holder, path) : adds a lease owned by holder for the file path
