@@ -20,9 +20,9 @@
  - Init file object, output buffers, write headers
  - Flush and sync all contents from butter to fp
  - Format of a transection
-   - the opcode (byte)
-   - the transaction id (long)
-   - the actual Writables for the transaction
+    - the opcode (byte)
+    - the transaction id (long)
+    - the actual Writables for the transaction
    
 
 
