@@ -2,7 +2,7 @@ Whenever a client application tries to write data into an existing file, we must
 
 Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thread that periodically examines the leases and determines which have expired is created during NameNode initiation in the FSNamesystem.java method activate(). Leases are kept in a TreeMap data structure that enables the mapping of path names to leases and clients to leases.
 
-**Main methods provided by LeaseManager**:
+## Main methods provided by LeaseManager:
 - renewLeases(holder) : renews all leases owned by holder
 - addLease(holder, path) : adds a lease owned by holder for the file path
 - removeLease(holder, path) : removes the lease owned by holder for the file path 
@@ -16,7 +16,7 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
  - getHolder()
  - changeLease(src, dest) : change the path of the lease 
 
-**Use cases and protocols**: 
+## Use cases and protocols: 
 
 Note: whoever handles writes and closing of files must interact with the lease manager (see below for outlines of those interactions)  
 
@@ -48,17 +48,17 @@ Note: whoever handles writes and closing of files must interact with the lease m
 - AddBlock() is called
   - The lease is automatically renewed 
 
-**General protocols and restrictions**
+## General protocols and restrictions
 
 - The default time that a lease will takeable if not explicitly renewed is 1 minute 
 - The default time that a lease will expire and the file will be closed is 1 hour 
 - Every 2 seconds, some thread will check all leases to see whether any of their thresholds have expired 
 
-**Lease Recovery and interactions with other modules**
+## Lease Recovery and interactions with other modules
 
 - How does the lease manager and recovering a lease interact with the block manager and recovering a block? (see link below for some info) 
 
-**General**:
+## Other:
 - Algorithm to recover a lease for a file F ( http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/)
   - Get the DataNodes which contain the last block of f.
   - Assign one of the DataNodes as the primary DataNode p.
@@ -71,7 +71,7 @@ Note: whoever handles writes and closing of files must interact with the lease m
 NameNode remove f’s lease (other writer can now obtain the lease for writing to f).
 NameNode commit changes to edit log.
 
-**Question**
+## Question
 - How does the lease manager interact with the DataNode
  - Can a DataNode request a lease, or does a client have to request a lease. 
 
