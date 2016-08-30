@@ -4,6 +4,8 @@
 * checkpoint: The persistent record of the image stored in the NameNode's local native filesystem. 
 * journal: a write-ahead log that records changes to HDFS.
 
+**Difference between checkpoint and Journal:** checkpoint will not be changed by the NameNode; a new file is written when a checkpoint is created during restart, when requested by the administrator, or by the CheckpointNode
+
 # Main methods
 - 
 
