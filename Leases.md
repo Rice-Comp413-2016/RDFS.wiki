@@ -18,6 +18,9 @@ Whenever a client application tries to write data into an existing file, we must
 
 Note: whoever handles writes and closing of files must interact with the lease manager (see below for outlines of those interactions)  
 
+- Client A creates a file F
+  - The lease for file F is given to Client A 
+
 - Client A writes to some file F
   - The lease for file F is currently given to some Client B
      - Reject Client A's write request
@@ -39,6 +42,9 @@ Note: whoever handles writes and closing of files must interact with the lease m
 - Client A renews its leases
   - All files that Client A has a lease for will have that lease renewed (its timer will be reset)
      - There could be 0 or n files -- all files leases' will be renewed 
+
+- AddBlock() is called
+  - The lease is automatically renewed 
 
 **General protocols and restrictions**
 
