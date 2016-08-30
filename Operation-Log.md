@@ -43,7 +43,7 @@
  - supports synchronization
 
 # Questions:
-- How does the interaction with namenode storage work? 
+- How does FSEditLog interact with namenode? 
    
 
 
