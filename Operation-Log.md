@@ -5,8 +5,8 @@
 * journal: a write-ahead log that records changes to HDFS.
 
 **Difference between checkpoint and Journal:** 
-checkpoint is stored on disk will **not** be changed by the NameNode; a new file is written when a checkpoint is created during restart, when requested by the administrator, or by the CheckpointNode. 
-journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
+* checkpoint is stored on disk will **not** be changed by the NameNode; a new file is written when a checkpoint is created during restart, when requested by the administrator, or by the CheckpointNode. 
+* journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
 
 # Main methods
 - 
