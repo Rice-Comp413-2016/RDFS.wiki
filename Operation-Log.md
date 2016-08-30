@@ -9,6 +9,7 @@
 * journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
 
 # Main methods
+##At a high level: FSEditLog uses JournalManager to keep track of all transections, which use EditLogOutputStream to write operations to disk##
 - EditLogInputStream 
   - Reads edits/operations from a file
   - A file can be on the disk or a url
@@ -23,6 +24,17 @@
     - the opcode (byte)
     - the transaction id (long)
     - the actual Writables for the transaction
-   
+
+- JournalManager
+ - An interface that defines high-level functions of Journal 
+ - support write, close and rollback 
+ - uses EditLogOutputStream to write to disk
+
+- FSEditLog
+ - Main class that maintains a log of the namespace modifications
+ - State machine designs 
+   - Uninitialized state at first
+   - In_segment (ready to be written)
+   - Between_Log_SEGMENT (no written allowed)
 
 
