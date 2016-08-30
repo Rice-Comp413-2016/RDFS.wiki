@@ -1,3 +1,5 @@
+## Overview
+
 DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive. They also provide several items: 
 * a list of StorageReports
 * the cache capacity and how much of the cache is being used
@@ -13,7 +15,7 @@ The NameNode responds by providing:
 * rolling upgrade info
 * block report lease ID, if requested
 
-**Use cases**
+## Use cases
 
 A DataNode sends a Heartbeat
 * NameNodeRpcServer receives the Heartbeat
