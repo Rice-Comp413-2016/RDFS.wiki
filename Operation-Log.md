@@ -9,7 +9,7 @@
 * journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
 
 # Main methods
-##At a high level: FSEditLog uses JournalManager to keep track of all transections, which use EditLogOutputStream to write operations to disk##
+##At a high level: FSEditLog uses JournalManager to manage several journals, and writes all transactions, which uses to disk using EditLogOutputStream.##
 - EditLogInputStream 
   - Reads edits/operations from a file
   - A file can be on the disk or a url
@@ -31,10 +31,19 @@
  - uses EditLogOutputStream to write to disk
 
 - FSEditLog
+ ##This class is pretty long and I'm still understanding how each method works##
  - Main class that maintains a log of the namespace modifications
  - State machine designs 
    - Uninitialized state at first
    - In_segment (ready to be written)
    - Between_Log_SEGMENT (no written allowed)
+ - editsDirs
+   - The edit directories that are shared between primary and secondary.
+   - each journal is responsible for on directory
+ - supports synchronization
+
+# Questions:
+- How does the interaction with namenode storage work? 
+   
 
 
