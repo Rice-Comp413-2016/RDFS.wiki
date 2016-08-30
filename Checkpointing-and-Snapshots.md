@@ -1,4 +1,28 @@
-Checkpointing and Snapshots 
+# Checkpointing and Snapshots
 
+## Overview
+The NameNode is "responsible for storing the HDFS namespace, including the
+directory tree, file permissions, and the mapping of files to block IDs. It’s
+important that this metadata (and all changes to it) are safely persisted to
+stable storage for fault tolerance. The filesystem metadata is stored in two
+different constructs: "
 
-https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/Checkpointer.java
+### fsimage
+* Represents a point-in-time snapshot of the FS's metadata
+* efficient to read, but unsuitable for making small inremental updates, since
+  it is on disk
+
+### editlog
+* whenever the namespace is modified, the editlog is updated to reflect that
+  change
+
+The state of the NameNode can always be restored (after a crash, at start up, etc.) by using both the fsimage and the editlog. The fsimage is first loaded, then all of the operations in the editlog can be replayed to catch up to the most recent state of the namesystem.
+
+![](http://blog.cloudera.com/wp-content/uploads/2014/02/checkpointing2.png)
+
+**Checkpointing creates a new fsimage from an old fsimage and the editlog**
+
+## Resource Links
+[A Guide to Checkpointing in Hadoop](http://blog.cloudera.com/blog/2014/03/a-guide-to-checkpointing-in-hadoop/)
+## Code Links
+[Checkpointer.java](https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/Checkpointer.java)
