@@ -24,7 +24,6 @@
             * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
             * [Interfacing with Native Filesystem](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Interfacing-with-Native-Filesystem)
             * [Client Read/Write](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Read-and-Write)
-            * [Receiving Commands from NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
-            * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
-            * [NameNode Metrics](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Metrics)
+            * [Receiving Commands from NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Commands-from-NameNode)
+            * [Inter-DataNode Communication/Replication](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Inter-DataNode-Communication-and-Replication)
 
