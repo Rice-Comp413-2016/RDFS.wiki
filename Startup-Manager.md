@@ -12,6 +12,8 @@ A block report contains the block ID [unique id which identifies a block], the g
 
 ## Questions
 
+## Classes
+
 ## References
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
