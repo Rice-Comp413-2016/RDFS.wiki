@@ -27,9 +27,9 @@ A DataNode sends a Heartbeat
         * reconstruct a list of blocks
         * invalidate a list of blocks
         * set the bandwidth for rebalancing
-  * HeartbeatManager stores the Heartbeat with its DataNode
-  * a block report lease ID is generated, if requested
-  * haState is created
+   * HeartbeatManager stores the Heartbeat with its DataNode
+   * a block report lease ID is generated, if requested
+   * haState is created
 
 A DataNode fails to send a Heartbeat
 * HeartbeatManager has a monitor thread that checks Heartbeats every 5s
