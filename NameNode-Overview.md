@@ -4,6 +4,8 @@ The NameNode is the central hub for a HDFS cluster. It keeps track of the direct
 
 Client applications talk to the NameNode whenever they want to read, write, copy, delete, or move a file. The NameNode responds with a list of DataNodes, and then the client application talks directly to the DataNodes. This reduces the amount of traffic that flows through the NameNode. 
 
+When the HDFS system starts up, 
+
 The core components of the NameNode are:
 ## BlockManager
 ## Checkpointing and Snapshots
