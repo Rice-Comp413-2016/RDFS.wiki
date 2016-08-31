@@ -2,9 +2,9 @@ Question for PETER: Do we also track the replication information within INode?
 
 A: yes
 
-Question for PETER: The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings.  (is this true?) Oh, no I was wondering if it was true that our code touches block manager lol
+Question for PETER: The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings.  (is this true?) Oh, no I was wondering if it was true that our code touches block manager lol.
 
-A: yes, and it will pay off for us to be each other's code reviewers
+
 
 # Namespace Manager 
 ## Overview
