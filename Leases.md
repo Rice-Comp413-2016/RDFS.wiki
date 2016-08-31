@@ -10,6 +10,8 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
 - removeLease(holder, path) : removes the lease owned by holder for the file path 
 - removeAllLeases(holder) : removes all leases owned by holder 
 - renewAllLeases() : renew all leases managed by this subsystem
+- recoverLease(holder, src) : get the lease at src from this holder, so it can be used by someone else 
+  - if the file is already closed, then this returns true...otherwise, it tries and closes the file and gives the lease to the person who wants to recover it 
 - methods provided by Lease
  - renew()
  - expiredHardLimit()
@@ -49,6 +51,8 @@ Note: whoever handles writes and closing of files must interact with the lease m
 
 - AddBlock() is called
   - The lease is automatically renewed 
+
+- At startup 
 
 ## General protocols and restrictions
 
