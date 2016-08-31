@@ -1,7 +1,21 @@
 Startup Manager 
 
+On startup, a namenode does the following operations in order (note that this is all in safe mode, a mode which means the filesystem does not do any data block replication):
+
+1. Read the fsimage file, which is a file on the host filesystem that holds all information about the namenode's namespace (e.g. mapping of blocks to files, etc.)
+2. Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date.
+3. The filesystem checkpoints. This consists of flushing the new fsimage to the disk and truncating the edit log, since all of those transactions have been applied to the new fsimage sitting on the host filesystem.
+4. The system remains in safe mode until a sufficient number of datanodes (with safely replicated data blocks) check in with the namenode. These come in the form of "Blockreport" messages. The system also accepts heartbeats from datanodes at this time.
+
+After the conditions of step 4 are satisfied, the system exits safemode and begins replicating blocks as necessary.
+
+
+
+
+
+
+
+
+References:
+https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
-    Read file system metadata from the fsimage file.
-    Read edit logs and apply logged operations to the file system metadata.
-    Write a new checkpoint (a new fsimage consisting of the prior fsimage plus the application of all operations from the edit logs).
-    Remain in safe mode until a sufficient number of blocks have been reported by datanodes.
