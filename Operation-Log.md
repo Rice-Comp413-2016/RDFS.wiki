@@ -40,7 +40,7 @@
    - Between_Log_SEGMENT (no written allowed)
  - editsDirs
    - The edit directories that are shared between primary and secondary.
-   - each journal is responsible for on directory
+   - each journal is responsible for one directory
  - supports synchronization
 
 # Questions:
