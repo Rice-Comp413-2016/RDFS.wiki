@@ -1,4 +1,4 @@
-Question for PETER: Do we also track the replication information?
+Question for PETER: Do we also track the replication information within INode?
 
 # Namespace Manager 
 ## Overview
