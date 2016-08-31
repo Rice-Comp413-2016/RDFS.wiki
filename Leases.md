@@ -43,8 +43,9 @@ Note: whoever handles writes and closing of files must interact with the lease m
   - If T < some soft threshold
      - Do nothing 
 
-- Client A has a lease on file F and closes file F
-  - Revoke the lease 
+- Client A closes file F
+  - The lease is revoked
+     - Who handles this, who sees that a file F is closed, they must be responsible for saying leaseManager.removeLease(holder, path)
 
 - Client A renews its leases
   - All files that Client A has a lease for will have that lease renewed (its timer will be reset)
