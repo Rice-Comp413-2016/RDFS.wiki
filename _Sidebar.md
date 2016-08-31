@@ -10,3 +10,8 @@
         * [Operation Log](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
         * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
         * [NameNode Metrics](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Metrics)
+    * Notes
+        * [GFS vs HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/GFS-vs-HDFS)
+        * [HDFS vs Rice HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
+        * [Rice HDFS Architecture](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
+        
