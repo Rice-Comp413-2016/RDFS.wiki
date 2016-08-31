@@ -12,6 +12,7 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
 - renewAllLeases() : renew all leases managed by this subsystem
 - recoverLease(holder, src) : get the lease at src from this holder, so it can be used by someone else 
   - if the file is already closed, then this returns true...otherwise, it tries and closes the file and gives the lease to the person who wants to recover it 
+  - before the file is closed for lease recovery, it’s necessary to ensure that all replicas of the last block have the same length; this process is known as block recovery
 - methods provided by Lease
  - renew()
  - expiredHardLimit()
