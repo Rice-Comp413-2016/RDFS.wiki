@@ -1,5 +1,4 @@
-Startup Manager 
-
+## Overview
 On startup, a namenode does the following operations in order (note that this is all in safe mode, a mode which means the filesystem does not do any data block replication):
 
 1. Read the fsimage file, which is a file on the host filesystem that holds all information about the namenode's namespace (e.g. mapping of blocks to files, etc.)
@@ -9,13 +8,8 @@ On startup, a namenode does the following operations in order (note that this is
 
 After the conditions of step 4 are satisfied, the system exits safemode and begins replicating blocks as necessary.
 
+## Questions
 
-
-
-
-
-
-
-References:
+## References
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
