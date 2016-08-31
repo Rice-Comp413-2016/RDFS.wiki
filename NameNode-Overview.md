@@ -1,12 +1,9 @@
 # NameNode Overview
 
-This document lays out the basic functionalities and components of the NameNode. The NameNode's primary function is to record and provide an access point (for clients and DataNodes) to the following mappings:
+The NameNode is the central hub for a HDFS cluster. It keeps track of the directory tree structure, chunk locations, and a mapping of files to their chunks. It does not store the actual chunks. There are usually one or two NameNodes and many DataNodes per cluster. Consequently, the NameNode is considered to be a single-point-of-failure in HDFS. 
 
-1. The namespace / state of the directories
-2. File -> chunk mapping
-3. Chunk -> Datanode mapping
+Client applications talk to the NameNode whenever they want to read, write, copy, delete, or move a file. The NameNode responds with a list of DataNodes, and then the client application talks directly to the DataNodes. This reduces the amount of traffic that flows through the NameNode. 
 
-The NameNode is also in charge of...
 The core components of the NameNode are:
 ## BlockManager
 ## Checkpointing and Snapshots
