@@ -1,3 +1,3 @@
-# Handshake, Block reports, Heartbeat
+# Handshake, Block Reports, Heartbeat
 
 Stub. Awaiting migration from Google Doc.
