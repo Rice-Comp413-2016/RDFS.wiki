@@ -7,6 +7,7 @@
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * Documentation 
+            * [Backup NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-NameNode)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
             * [Checkpointing and Snapshots](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checkpointing-and-Snapshots)
             * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
