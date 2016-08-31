@@ -34,7 +34,7 @@ A DataNode sends a Heartbeat
 A DataNode fails to send a Heartbeat
 * HeartbeatManager has a monitor thread that checks Heartbeats every 5s
 * the monitor thread:
- * counts the number of stale nodes and storages
+ * counts the number of stale Datanodes and storages
  * removes dead DataNodes from the DatanodeManager
   * a DataNode is dead if a Heartbeat hasn't been received for heartbeatExpireInterval
  * if a storage failed, removes blocks associated with the storage from BlockManager
