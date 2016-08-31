@@ -10,6 +10,8 @@ The NameNode is also in charge of...
 The core components of the NameNode are:
 ## BlockManager
 ## Checkpointing and Snapshots
+The NameNode is responsible for storing the HDFS namespace, including the directory tree, file permissions, and the mapping of files to block IDs. It’s important that this metadata (and all changes to it) are safely persisted to stable storage for fault tolerance.
+
 ## Heartbeats
 ## Leases
 ## Namespace Manager
@@ -24,5 +26,4 @@ Is persisted by the Operation Log and Checkpointing. Also handles concurrent-saf
 ## Startup Manager
 ## NameNode Metrics
            
-
 
