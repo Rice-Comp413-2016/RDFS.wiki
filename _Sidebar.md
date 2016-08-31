@@ -2,7 +2,7 @@
     * General Notes
         * [GFS vs HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/GFS-vs-HDFS)
         * [HDFS vs Rice HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
-        * [Rice HDFS Architecture](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
+        * [Rice HDFS Architecture](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/RHDFS-Architecture)
     * NameNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * Documentation
