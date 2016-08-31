@@ -1,3 +1,5 @@
+Question for PETER: Do we also track the replication information?
+
 # Namespace Manager 
 ## Overview
 The namespace manager will handle all the metadata regarding the namespace of the file system. It will basically use a tree of INode's to track the directory structure of the filesystem. Within this directory structure, we will track namespace, access permissions, access times, and disk utilization.
