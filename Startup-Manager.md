@@ -1,5 +1,5 @@
 ## Overview
-On startup, a namenode does the following operations in order (note that this is all in safe mode, a mode which means the filesystem does not do any data block replication):
+On startup, a namenode does the following operations in order (note that this is all in safe mode, a mode which means the filesystem does not do any data block replication or deletion):
 
 1. Read the fsimage file, which is a file on the host filesystem that holds all information about the namenode's namespace (e.g. mapping of blocks to files, etc.)
 2. Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date.
