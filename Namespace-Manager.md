@@ -1,12 +1,11 @@
 Question for PETER: Do we also track the replication information within INode?
+Question for PETER: The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings.  (is this true?)
 
 # Namespace Manager 
 ## Overview
 The namespace manager will handle all the metadata regarding the namespace of the file system. It will basically use a tree of INode's to track the directory structure of the filesystem. Within this directory structure, we will track namespace, access permissions, access times, and disk utilization.
 
 The namespace manager will work closely with the Operation Log to ensure that all its in memory data structures are either persisted to disk or can be recovered in the case of server restarts. 
-
-The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings. 
 
 ## Main Classes
 
