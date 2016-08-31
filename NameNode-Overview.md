@@ -18,9 +18,7 @@ Tracks the directory state of the file system (permissions, namespaces, disk uti
 1. The namespace / state of the directories
 2. File -> chunk mapping
 
-Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace. Also works with the ChunkManager to maintain and store:
-
-3. Chunk -> Datanode mapping (is this true?)
+Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace.
 
 ## Operation Log
 ## Startup Manager
