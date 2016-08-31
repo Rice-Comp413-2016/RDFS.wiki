@@ -46,6 +46,10 @@
 # Questions:
 - How does FSEditLog interact with namenode? 
 - How are operations added to the journal?  
+
+- Operations
+
+
    
 
 
