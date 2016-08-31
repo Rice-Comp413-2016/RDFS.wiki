@@ -1,12 +1,14 @@
 Question for PETER: Do we also track the replication information within INode?
+A: yes
 
 Question for PETER: The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings.  (is this true?)
+A: yes, it will pay off for us to be each other's code reviewers
 
 # Namespace Manager 
 ## Overview
-The namespace manager will handle all the metadata regarding the namespace of the file system. It will basically use a tree of INode's to track the directory structure of the filesystem. Within this directory structure, we will track namespace, access permissions, access times, and disk utilization.
+The namespace manager will handle all the metadata regarding the namespace of the file system. It will basically use a tree of INode's to track the directory structure of the filesystem. Within this directory structure, we will track namespace, access permissions, access times, and disk utilization. The namespace manager must also properly synchronize namespace operations such as file creation or deletion among concurrent accesses.
 
-The namespace manager will work closely with the Operation Log to ensure that all its in memory data structures are either persisted to disk or can be recovered in the case of server restarts. 
+The namespace manager will work closely with the Operation Log to ensure that all its in memory data structures are persisted to disk and can be recovered in the case of server restarts. 
 
 ## Main Classes
 
@@ -31,6 +33,23 @@ Not all of these functions necessarily belong to the Namespace Manager, but we m
 The namespace information and file->chunk mapping must be durable, which means that we must coordinate with the Operation Log. A set of possible Edits will have to be determined for us to correctly rebuild the metadata on NameNode server restart. 
 
 ## Use Cases
+- Client attempts to read or write some file F.
+ - Namespace manager must:
+   - Ensure that F exists.
+   - Acquire a read lock the INode record for F.
+   - Translate F into a collection of block numbers and return, releasing locks..
+- Client attempts to rename, delete or create a file or folder F.
+ - Namespace manager must:
+   - For rename or delete, ensure F exists. For creation, ensure F does not exist.
+   - Acquire a write lock on F, and a read lock on the containing folder.
+   - Perform the rename, delete, or create operation.
+   - Ensure that the operation log commits the change.
+   - Return and release locks.
+- Snapshot system decides to create a snapshot of the namespace.
+ - Namespace manager must:
+   - Acquire read locks on all files and folders.
+   - Serialize and record all FSDirectories, which contain INode objects for each file and folder.
+   - Return and release locks.
 
 ## Questions
 
