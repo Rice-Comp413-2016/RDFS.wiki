@@ -8,7 +8,7 @@ On startup, a namenode does the following operations in order (note that this is
 
 After the conditions of step 4 are satisfied, the system exits safemode after waiting thirty seconds and then begins replicating or deleting blocks as necessary.
 
-A block report contains the block ID [unique id which identifies a block], the generation stamp [an integer that is incremented each time the block is appended to, to track versions] and the length [the size of the file?] for each block replica the server hosts.
+A block report contains the block ID [unique id which identifies a block], the generation stamp [an integer that is incremented each time the block is appended to, to track versions] and the length [the size of the file] for each block replica the server hosts.
 
 ## Questions
 
