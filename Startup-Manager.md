@@ -6,7 +6,7 @@ On startup, a namenode does the following operations in order (note that this is
 3. The filesystem checkpoints. This consists of flushing the new fsimage to the disk and truncating the edit log, since all of those transactions have been applied to the new fsimage sitting on the host filesystem.
 4. The system remains in safe mode until a sufficient number of safely replicated datablocks check in with the namenode (each datablock has a configured minimum number of replicas to be considered "safely replicated"). These come in the form of "Blockreport" messages from the datanodes. The system also accepts heartbeats from datanodes at this time.
 
-After the conditions of step 4 are satisfied, the system exits safemode and begins replicating blocks as necessary.
+After the conditions of step 4 are satisfied, the system exits safemode after waiting thirty seconds and then begins replicating or deleting blocks as necessary.
 
 ## Questions
 
