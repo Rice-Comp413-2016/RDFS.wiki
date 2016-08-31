@@ -18,7 +18,10 @@ Tracks the directory state of the file system using a tree of INodes. This accou
 1. The namespace / state of the directories
 2. File -> chunk mapping
 
-Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace.
+Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace. Also works with the ChunkManager to maintain and store (is this true?):
+
+3. Chunk -> Datanode mapping
+
 ## Operation Log
 ## Startup Manager
 ## NameNode Metrics
