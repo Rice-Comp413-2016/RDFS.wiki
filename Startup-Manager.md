@@ -5,7 +5,7 @@ On startup, a namenode does the following operations in order (note that this is
 1. Read the fsimage file, which is a file on the host filesystem that holds all information about the namenode's namespace (e.g. mapping of blocks to files, etc.)
 2. Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date.
 3. The filesystem checkpoints. This consists of flushing the new fsimage to the disk and truncating the edit log, since all of those transactions have been applied to the new fsimage sitting on the host filesystem.
-4. The system remains in safe mode until a sufficient number of datanodes (with safely replicated data blocks) check in with the namenode. These come in the form of "Blockreport" messages. The system also accepts heartbeats from datanodes at this time.
+4. The system remains in safe mode until a sufficient number of safely replicated datablocks check in with the namenode (each datablock has a configured minimum number of replicas to be considered "safely replicated"). These come in the form of "Blockreport" messages from the datanodes. The system also accepts heartbeats from datanodes at this time.
 
 After the conditions of step 4 are satisfied, the system exits safemode and begins replicating blocks as necessary.
 
