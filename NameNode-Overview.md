@@ -13,14 +13,14 @@ The core components of the NameNode are:
 ## Heartbeats
 ## Leases
 ## Namespace Manager
-Tracks the directory state of the file system using a tree of INodes. This accounts for:
+Tracks the directory state of the file system (permissions, namespaces, disk utilization, and access times) using a tree of INodes. This accounts for:
 
 1. The namespace / state of the directories
 2. File -> chunk mapping
 
-Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace. Also works with the ChunkManager to maintain and store (is this true?):
+Is persisted by the Operation Log and Checkpointing. Also handles concurrent-safe modifications of the namespace. Also works with the ChunkManager to maintain and store:
 
-3. Chunk -> Datanode mapping
+3. Chunk -> Datanode mapping (is this true?)
 
 ## Operation Log
 ## Startup Manager
