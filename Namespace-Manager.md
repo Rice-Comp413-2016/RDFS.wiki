@@ -36,20 +36,20 @@ The namespace information and file->chunk mapping must be durable, which means t
 - Client attempts to read or write some file F.
  - Namespace manager must:
    - Ensure that F exists.
-   - Acquire a read lock the INode record for F.
-   - Translate F into a collection of block numbers and return, releasing locks..
+    - Acquire a read lock the INode record for F.
+    - Translate F into a collection of block numbers and return, releasing locks..
 - Client attempts to rename, delete or create a file or folder F.
  - Namespace manager must:
    - For rename or delete, ensure F exists. For creation, ensure F does not exist.
-   - Acquire a write lock on F, and a read lock on the containing folder.
-   - Perform the rename, delete, or create operation.
-   - Ensure that the operation log commits the change.
-   - Return and release locks.
+    - Acquire a write lock on F, and a read lock on the containing folder.
+    - Perform the rename, delete, or create operation.
+    - Ensure that the operation log commits the change.
+    - Return and release locks.
 - Snapshot system decides to create a snapshot of the namespace.
  - Namespace manager must:
    - Acquire read locks on all files and folders.
-   - Serialize and record all FSDirectories, which contain INode objects for each file and folder.
-   - Return and release locks.
+    - Serialize and record all FSDirectories, which contain INode objects for each file and folder.
+    - Return and release locks.
 
 ## Questions
 
