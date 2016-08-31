@@ -1,9 +1,9 @@
 DataNode Teams and Structure:
 
 - Initialization : Ethan Frederic
-- Handshake with NameNode, block reports, heartbeats : Caroline Adams
+- Handshake, Block Reports, Heartbeats : Caroline Adams
 - Checksums : Christian Burkhartsmeyer
-- Interfacing with native filesystem : Allison Gardella
-- Client writes/reads : Lauren Khoo
-- Receiving commands from the NameNode : John King
-- Inter-DataNode communication/replication : Steven Dieffenbach
+- Interfacing with Native Filesystem : Allison Gardella
+- Client Read/Write : Lauren Khoo
+- Receiving Commands from NameNode : John King
+- Inter-DataNode Communication/Replication : Steven Dieffenbach
