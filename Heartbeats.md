@@ -20,7 +20,7 @@ The NameNode responds by providing:
 A DataNode sends a Heartbeat
 * NameNodeRpcServer receives the Heartbeat
  * FSNamesystem handles the Heartbeat
-  * DatanodeManager builds a list of commands to be executed by the DataNode
+   * DatanodeManager builds a list of commands to be executed by the DataNode
    * possible commands
     * if the DataNode is unregistered, a register command
     * replicate a list of blocks
