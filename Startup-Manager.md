@@ -8,8 +8,12 @@ On startup, a namenode does the following operations in order (note that this is
 
 After the conditions of step 4 are satisfied, the system exits safemode after waiting thirty seconds and then begins replicating or deleting blocks as necessary.
 
+A block report contains the block ID [unique id which identifies a block], the generation stamp [an integer that is incremented each time the block is appended to, to track versions] and the length [the size of the file?] for each block replica the server hosts.
+
 ## Questions
 
 ## References
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
+http://www.aosabook.org/en/hdfs.html
+http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
