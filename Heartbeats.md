@@ -23,10 +23,10 @@ A DataNode sends a Heartbeat
    * DatanodeManager builds a list of commands to be executed by the DataNode
      * possible commands
        * if the DataNode is unregistered, a register command
-       * replicate a list of blocks
-       * reconstruct a list of blocks
-       * invalidate a list of blocks
-       * set the bandwidth for rebalancing
+        * replicate a list of blocks
+        * reconstruct a list of blocks
+        * invalidate a list of blocks
+        * set the bandwidth for rebalancing
   * HeartbeatManager stores the Heartbeat with its DataNode
   * a block report lease ID is generated, if requested
   * haState is created
