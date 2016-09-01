@@ -26,5 +26,8 @@ A DataNode fails to send a Heartbeat
 
 ## Comments
 * How often does a DataNode need to send a Heartbeat
+ * 5s!
 * Are heartbeats only expected once we are out of safemode
+ * no, they can be received during safemode
 * Does the heartbeat manager initiate replication if a datanode died?
+ * Not really the HeartbeatManager. It's a command from the DataNodeManager. 
