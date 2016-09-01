@@ -1,13 +1,6 @@
 ## Overview
 
-DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive. They also provide several items: 
-* a list of StorageReports
-* the cache capacity and how much of the cache is being used
-*  the current number of transmits
-* the number of transceivers (?)
-* the number of failed volumes and a description of the failures
-
-A DataNode can also request a full block report lease on itself via Heartbeat. 
+DataNodes periodically send [Heartbeat messages](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) to the NameNode. The Heartbeat messages indicate that the DataNode is still alive.
 
 The NameNode responds by providing:
 * a list of commands for the DataNode to execute
