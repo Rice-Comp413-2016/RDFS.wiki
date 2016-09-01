@@ -29,4 +29,5 @@
             * Interfacing with Client
                 * [Client Reads](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Reads)
                 * [Client Writes](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Writes)
+                * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
             * Interfacing with other DataNodes
