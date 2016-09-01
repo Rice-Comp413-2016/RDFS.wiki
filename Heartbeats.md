@@ -1,5 +1,5 @@
 DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive. They also provide several items: 
-* DataNodeRegistration, an object that identifies a DataNode
+* DataNodeRegistration, an object that contains all the information the NameNode needs to identify and verify a DataNode when it contacts the NameNode
 * a list of StorageReports
 * the cache capacity and how much of the cache is being used
 *  the current number of transmits
