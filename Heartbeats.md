@@ -6,3 +6,9 @@ DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat me
 * the number of failed volumes and a description of the failures
 
 A DataNode can also request a full block report lease on itself via Heartbeat. 
+
+The NameNode responds to heartbeat messages by providing:
+* a list of commands for the DataNode to execute
+* state of the NameNode (haState)
+* rolling upgrade info
+* block report lease ID, if requested
