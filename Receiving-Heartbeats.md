@@ -1,8 +1,6 @@
 ## Overview
 
-DataNodes periodically send [Heartbeat messages](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) to the NameNode. The Heartbeat messages indicate that the DataNode is still alive.
-
-The NameNode responds by providing:
+The NameNode responds to [heartbeat messages](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) by providing:
 * a list of commands for the DataNode to execute
 * state of the NameNode (haState)
 * rolling upgrade info
