@@ -100,6 +100,7 @@ Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is
 ## Comments
 * Add terms to glossary 
 * Not clear on what operations are added to the journal -- only metadata operations, or also stuff like read/write? If the latter, how do we have that information if the client can communicate directly with the datanodes to read/write (which is how I understand it). 
+* What defines an operation 
 
    
 
