@@ -13,3 +13,12 @@ public BlocksWithLocations getBlocksWithLocations
 ## Corrupted Blocks
 private BlockToMarkCorrupt checkReplicaCorrupt
 This verifies if a specific block is corrupt or is under construction, corrupted blocks are then removed when the job is popped off by the thread.
+
+## Comments
+* How does the block manager interact with the DataNodes...it seems like there is a field datanodeManager, which I am guessing is used to poll each datanode? 
+  * It also seems there is a bunch more interaction that you should probably talk to NameNode people about 
+* Look into completing/committing blocks and what that entails
+  * Probably should document the different statuses that a block can have (Under Construction/Complete/etc) 
+* What is a LocatedBlock? (It seems like this will be a shared data structure amongst different groups and it seems like the BlockManager often creates it)
+* How do we know whether a block is corrupt? 
+* What is block reconstruction? 
