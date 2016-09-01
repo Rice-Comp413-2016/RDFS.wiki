@@ -22,5 +22,6 @@
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
         * Documentation 
             * Interfacing with NameNode
+                * [Receiving Commands from NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Commands-from-NameNode) 
             * Interfacing with Client
             * Interfacing with other DataNodes
