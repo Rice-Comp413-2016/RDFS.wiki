@@ -3,6 +3,7 @@
         * [GFS vs HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/GFS-vs-HDFS)
         * [HDFS vs Rice HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
         * [Rice HDFS Architecture](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/RHDFS-Architecture)
+    * Common
     * NameNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
@@ -20,10 +21,6 @@
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
         * Documentation 
-            * [Initialization and Handshake, Block Reports, Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Initialization-and-Handshake,-Block-Reports,-Heartbeat)
-            * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
-            * [Interfacing with Native Filesystem](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Interfacing-with-Native-Filesystem)
-            * [Client Read/Write](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Read-and-Write)
-            * [Receiving Commands from NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Commands-from-NameNode)
-            * [Inter-DataNode Communication/Replication](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Inter-DataNode-Communication-and-Replication)
-
+            * Interfacing with NameNode
+            * Interfacing with Client
+            * Interfacing with other DataNodes
