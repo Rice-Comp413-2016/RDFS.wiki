@@ -4,6 +4,7 @@
         * [HDFS vs Rice HDFS](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/HDFS-vs-RHDFS)
         * [Rice HDFS Architecture](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/RHDFS-Architecture)
     * Common
+        * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
     * NameNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
