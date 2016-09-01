@@ -1,30 +1,30 @@
 **Chunk** : See block
 
-Lease : A lock for writing on a specific file   
+**Lease** : A lock for writing on a specific file   
 
-Heartbeat :
+**Heartbeat** :
 
-NameNode : See NameNode overview 
+**NameNode** : See NameNode overview 
 
-DataNode :
+**DataNode** :
 
-INode : Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas. One per file and folder.
+**INode** : Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas. One per file and folder.
 
-Operation Log : A file on disk that keeps track of all operations/edits of namenode metadata.
+**Operation Log** : A file on disk that keeps track of all operations/edits of namenode metadata.
 
-Checkpoint : creates a new fsimage from an old fsimage and the editlog.
+**Checkpoint** : creates a new fsimage from an old fsimage and the editlog.
 
-Snapshot : 
+**Snapshot** : 
 
-Journal :  a write-ahead log that records changes to HDFS.
+**Journal** :  a write-ahead log that records changes to HDFS.
 
-Block :
+**Block** :
 
-BlockReport :
+**BlockReport** :
 
-Ha : 
+**Ha** : 
 
-Namespace: The set of all filenames and all their corresponding INodes.
+**Namespace** : The set of all filenames and all their corresponding INodes.
 
-Operation : 
+**Operation** : 
 
