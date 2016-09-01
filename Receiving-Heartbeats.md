@@ -1,12 +1,29 @@
+## Relevant classes and data structures
+DatanodeDescriptor: describes a DataNode; only exposed to the NameNode
+* pendingCached, a list of blocks to be cached
+* cached, a list of blocks that are already cached
+* pendingUncached, a list of blocks to remove from the cache
+*replicateBlocks, a queue of Block and DatanodeStorageInfo array pairs describing which blocks to replicate on which Storages
+
+DatanodeManager
+* datanodeMap, a mapping of DataNode UUIDs to DatanodeDescriptors
+
+HeartbeatManager
+* datanodes, a subset of the DatanodeDescriptors in DatanodeManager's datanodeMap
+* DatanodeStats stats, combined statistics about the DataNodes 
+
+Blockmanager
+* holds references to the DatanodeManager and the HeartbeatManager
+
 ## Use cases
 
 A DataNode sends a [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
 * NameNodeRpcServer receives the Heartbeat
  * FSNamesystem handles the Heartbeat
    * DatanodeManager builds a list of commands to be executed by the DataNode
-     * possible commands
-       * if the DataNode is unregistered, a register command
+       * if the DataNode is not in datanodeMap, then only a register command is sent
         * replicate a list of blocks
+         * 
         * reconstruct a list of blocks
         * invalidate a list of blocks
         * set the bandwidth for rebalancing
