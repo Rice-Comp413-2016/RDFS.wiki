@@ -6,6 +6,7 @@ To handle all these tasks asynchronously, there are different daemons for each o
 ## Replication Thread
 private class ReplicationMonitor
 * This thread maintains that each block meets at least the minimum replication factor, if not it will add a replication job on the queue and handle when it is popped off. it is mostly managed with the Replication monitor, which periodically checks the replication factor of blocks.
+
 public BlocksWithLocations getBlocksWithLocations
 * it gets blocks and their locations with this method mostly, where it polls each datanode with a request to send their block list. Then it calculates the replication factor of each block and sees if any are under replicated
 ## Corrupted Blocks
