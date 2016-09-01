@@ -26,3 +26,5 @@ Ha :
 
 Namespace: The set of all filenames and all their corresponding INodes.
 
+Operation : 
+
