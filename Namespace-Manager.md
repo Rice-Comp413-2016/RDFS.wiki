@@ -35,6 +35,12 @@ Not all of these functions necessarily belong to the Namespace Manager, but we m
 The namespace information and file->chunk mapping must be durable, which means that we must coordinate with the Operation Log. A set of possible Edits will have to be determined for us to correctly rebuild the metadata on NameNode server restart. 
 
 ## Use Cases
+- Client wants to open or close some file F.
+ - Namespace manager must:
+  - Ensure F exists.
+  - Acquire the read lock for INode of F.
+  - Check permissions for the client's access to the file and revoke if inadequate
+  - Release locks.
 - Client attempts to read or write some file F.
  - Namespace manager must:
    - Ensure that F exists.
