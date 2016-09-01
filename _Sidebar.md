@@ -8,6 +8,7 @@
     * NameNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
+        * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary 
         * Documentation 
             * [Backup NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-NameNode)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
