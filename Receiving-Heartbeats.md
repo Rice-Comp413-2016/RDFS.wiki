@@ -1,14 +1,6 @@
-## Overview
-
-The NameNode responds to [heartbeat messages](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) by providing:
-* a list of commands for the DataNode to execute
-* state of the NameNode (haState)
-* rolling upgrade info
-* block report lease ID, if requested
-
 ## Use cases
 
-A DataNode sends a Heartbeat
+A DataNode sends a [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
 * NameNodeRpcServer receives the Heartbeat
  * FSNamesystem handles the Heartbeat
    * DatanodeManager builds a list of commands to be executed by the DataNode
