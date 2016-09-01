@@ -97,5 +97,8 @@ Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is
 ## Code Links
 [Checkpointer.java](https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/Checkpointer.java)
 
+## Comments
+* Add terms to glossary 
+
    
 
