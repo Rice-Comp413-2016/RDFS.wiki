@@ -11,3 +11,5 @@ The NameNode has several features that protect against failures in the HDFS clus
 2. The NameNode maintains a list of all the metadata changes in the operation log. It will periodically flush the metadata changes described in the operation log to fsImage, which is a file that contains all the metadata. So in case the system crashes, the NameNode can reload fsImage and replay the metadata changes listed in the operation log to return to the NameNode state before crashing. 
 
 3. The NameNode can have a backup NameNode. This backup provides checkpointing and also maintains an up-to-date image of the namespace. 
+
+This wiki gives a detailed description (including use cases, data structures, and related components) of the major components in the NameNode. There is also a glossary for common terms. 
