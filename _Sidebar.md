@@ -20,7 +20,7 @@
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
         * Documentation 
-            * [Initialization and Handshake, Block Reports, Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Handshake,-Block-reports,-Heartbeat)
+            * [Initialization and Handshake, Block Reports, Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Initialization-and-Handshake,-Block-Reports,-Heartbeat)
             * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
             * [Interfacing with Native Filesystem](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Interfacing-with-Native-Filesystem)
             * [Client Read/Write](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Read-and-Write)
