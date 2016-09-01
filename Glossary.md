@@ -17,6 +17,7 @@
 **Snapshot** : 
 
 **Journal** :  a write-ahead log that records changes to HDFS.
+  * What types of changes?
 
 **Block** :
 
