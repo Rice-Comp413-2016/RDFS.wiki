@@ -55,4 +55,9 @@ The namespace information and file->chunk mapping must be durable, which means t
 
 ## Questions
 
+## Comments
+*  If a client attempts to write to a file F, you should maybe interact with LeaseManager to either 1) make sure this client has a lock for the file or 2) try and get the client a lock for the file, or is this not your job? 
+
+* Does the NameSpace manager keep track of which files are opened and closed? Is that a usecase? 
+
 
