@@ -27,4 +27,6 @@
                 * [Sending Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Sending-Heartbeats)
                 * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
             * Interfacing with Client
+                * [Client Reads](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Reads)
+                * [Client Writes](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Writes)
             * Interfacing with other DataNodes
