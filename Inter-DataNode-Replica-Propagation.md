@@ -1,11 +1,11 @@
 # Inter-DataNode Communication
 DataNodes communicate using the InterDatanodeProtocol interface, which they implement. Through this interface, DataNodes can initialize and update replicas by interacting with ReplicaRecoveryInfo objects.
 
-### Inter-Datanode Communication Protocolo
+### Inter-Datanode Communication Protocol
 DataNodes communicate for replication initialization and updating purposes using an interface called InterDatanodeProtocol. The DataNode object itself is an InterDatanodeProtocol by virtue of implementing the interface.
 
 ### File System Data Service
-The inter-datanode interface functionality is performed mainly by FsDatasetSpi objects, which are file system dataset service provider interface objects. These FsDatasetSpi objects interact more closely with the native file system.
+The inter-DataNode interface functionality is performed mainly by FsDatasetSpi objects, which are file system data set service provider interface objects. These FsDatasetSpi objects interact more closely with the native file system.
 
 ### Replica Information Objects
 ReplicaRecoveryInfo objects have a block, by virtue of extending the abstract object Block. They contain information about the replica state, the block ID, the length of the disk, and other statistical data about the block and replica.
