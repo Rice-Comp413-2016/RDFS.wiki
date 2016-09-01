@@ -15,7 +15,7 @@ The implementation for the FsDatasetSpi interface performs update replication re
 The implementation for the FsDatasetSpi interface performs initialization of replica recovery (ReplicaRecoveryInfo) as follows. Any writers to the replica are stopped. The state of the replica is checked for correctness. Finally, the initialized ReplicaRecoveryInfo object is returned.
 
 ### Transferring Replica Blocks
-In the DataNode object, there exists a method called transferReplicaForPipelineRecovery. These method takes as input the block to transfer, an array of DataNode information objects [targets] (telling the DataNode which DataNodes to target for the transfer), an array of storage types for the targets, and the client name.
+In the DataNode object, there exists a method called transferReplicaForPipelineRecovery. These method takes as input the block to transfer, an array of DataNode information objects -- called targets -- (telling the DataNode which DataNodes to target for the transfer), an array of storage types for the targets, and the client name.
 
 ## In Code
 ### Inter-Datanode Protocol (IDNP) Classes
