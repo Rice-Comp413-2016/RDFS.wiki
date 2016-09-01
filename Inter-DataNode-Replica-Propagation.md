@@ -17,55 +17,56 @@ The implementation for the FsDatasetSpi interface performs initialization of rep
 ### Transferring Replica Blocks
 In the DataNode object, there exists a method called transferReplicaForPipelineRecovery. These method takes as input the block to transfer, an array of DataNode information objects [targets] (telling the DataNode which DataNodes to target for the transfer), an array of storage types for the targets, and the client name.
 
-### In Code
-● Inter-Datanode Protocol (IDNP) Classes
+## In Code
+### Inter-Datanode Protocol (IDNP) Classes
 
-○ IDNP Interface
+○ **IDNP Interface**
 
 ■ https://github.com/srdieffenbach/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/protocol/InterDatanodeProtocol.java 
 
-○ File System Dataset Service Provider Interface (does work of IDNP for DataNode Class)
+○ **File System Dataset Service Provider Interface** (does work of IDNP for DataNode Class)
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/fsdataset/FsDatasetSpi.java 
 
-○ File System Dataset Service Provider Implementation
+○ **File System Dataset Service Provider Implementation**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/fsdataset/impl/FsDatasetImpl.java 
 
-○ BPOfferService
+○ **BPOfferService**
+
 ■ https://github.com/apache/hadoop/blob/2e1d0ff4e901b8313c8d71869735b94ed8bc40a0/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/BPOfferService.java 
 
-○ Description of how to add protocols
+○ **Description of how to add protocols**
 
 ■ https://github.com/srdieffenbach/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/protocolPB/overview.html
 
-○ IDNP Protocol Buffer
+○ **IDNP Protocol Buffer**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/protocolPB/InterDatanodeProtocolPB.java
 
-○ IDNP Server-side Translator Protocol Buffer
+○ **IDNP Server-side Translator Protocol Buffer**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/protocolPB/InterDatanodeProtocolServerSideTranslatorPB.java
 
-○ IDNP Translator Protocol Buffer
+○ **IDNP Translator Protocol Buffer**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/protocolPB/InterDatanodeProtocolTranslatorPB.java
 
-● Replication Classes
+### Replication Classes
 
-○ Replica Interface
+○ **Replica Interface**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/Replica.java 
 
-○ Replica Handler
+○ **Replica Handler**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaHandler.java 
 
-○ Replica Recovery Information Structure
+○ **Replica Recovery Information Structure**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/protocol/ReplicaRecoveryInfo.java 
 
-○ Replication Info Structures
+○ **Replication Info Structures**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaInfo.java 
 
@@ -73,7 +74,7 @@ In the DataNode object, there exists a method called transferReplicaForPipelineR
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaWaitingToBeRecovered.java 
 
-○ Replication in Pipeline Objects
+○ **Replication in Pipeline Objects**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaInPipelineInterface.java 
 
@@ -81,6 +82,6 @@ In the DataNode object, there exists a method called transferReplicaForPipelineR
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaBeingWritten.java 
 
-○ Replication Exceptions
+○ **Replication Exceptions**
 
 ■ https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/datanode/ReplicaAlreadyExistsException.java
