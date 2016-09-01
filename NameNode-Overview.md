@@ -6,5 +6,7 @@ Client applications talk to the NameNode whenever they want to read, write, copy
 
 The NameNode has several features that protect against failures in the HDFS cluster. 
 1. DataNodes send Heartbeats to the NameNode, indicating that the DataNode is still alive. If a DataNode dies, then the NameNode will replicate the dead DataNode's chunks across the rest of the cluster and will stop referring to the dead DataNode. 
+
 2. The NameNode maintains a list of all the metadata changes in the operation log. It will periodically flush the metadata changes described in the operation log to fsImage, which is a file that contains all the metadata. So in case the system crashes, the NameNode can reload fsImage and replay the metadata changes listed in the operation log to return to the NameNode state before crashing. 
+
 3. The NameNode can have a backup NameNode. This backup provides checkpointing and also maintains an up-to-date image of the namespace. 
