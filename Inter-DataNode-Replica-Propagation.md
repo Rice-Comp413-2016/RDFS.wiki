@@ -20,9 +20,7 @@ In the DataNode object, there exists a method called transferReplicaForPipelineR
 ## In Code
 ### Inter-Datanode Protocol (IDNP) Classes
 
-○ **IDNP Interface**
-
-■ https://github.com/srdieffenbach/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/protocol/InterDatanodeProtocol.java 
+* [**IDNP Interface**](https://github.com/srdieffenbach/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/protocol/InterDatanodeProtocol.java)
 
 ○ **File System Dataset Service Provider Interface** (does work of IDNP for DataNode Class)
 
