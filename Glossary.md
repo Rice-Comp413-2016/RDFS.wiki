@@ -1,6 +1,6 @@
 Chunk : See block
 
-Lease : 
+Lease : A lock for writing on a specific file   
 
 Heartbeat :
 
