@@ -23,3 +23,8 @@ A DataNode fails to send a Heartbeat
  * if a storage failed, removes blocks associated with the storage from BlockManager
 
 ## Questions
+
+## Comments
+* How often does a DataNode need to send a Heartbeat
+* Are heartbeats only expected once we are out of safemode
+* Does the heartbeat manager initiate replication if a datanode died?
