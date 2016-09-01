@@ -11,7 +11,7 @@
             * [Backup NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-NameNode)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
             * [Checkpointing and Snapshots](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checkpointing-and-Snapshots)
-            * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
+            * [Receiving Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Heartbeats)
             * [Leases](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Leases)
             * [Namespace Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Namespace-Manager)
             * [Operation Log](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
