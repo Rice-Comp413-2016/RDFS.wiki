@@ -19,3 +19,8 @@ https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
 http://www.aosabook.org/en/hdfs.html
 http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
+
+## Comments
+* Find the classes associated with some of this stuff
+* Talk to BlockManager to fledge out details of when to replicate/not replicate as a result of safe mode
+* 
