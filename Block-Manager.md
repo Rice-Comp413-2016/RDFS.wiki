@@ -9,6 +9,7 @@ private class ReplicationMonitor
 
 public BlocksWithLocations getBlocksWithLocations
 * it gets blocks and their locations with this method mostly, where it polls each datanode with a request to send their block list. Then it calculates the replication factor of each block and sees if any are under replicated
+
 ## Corrupted Blocks
 private BlockToMarkCorrupt checkReplicaCorrupt
 This verifies if a specific block is corrupt or is under construction, corrupted blocks are then removed when the job is popped off by the thread.
