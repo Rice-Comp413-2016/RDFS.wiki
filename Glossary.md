@@ -4,7 +4,7 @@ Lease : A lock for writing on a specific file
 
 Heartbeat :
 
-NameNode :
+NameNode : See NameNode overview 
 
 DataNode :
 
