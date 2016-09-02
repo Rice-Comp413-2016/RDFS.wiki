@@ -11,3 +11,7 @@ To write data in the form of an append() to an existing file, the client calls a
 
 When the client has completed the write, it calls close() on the FSDataOutputStream.
 
+Reference material: 
+http://data-flair.training/blogs/hadoop-hdfs-data-read-and-write-operations/
+https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
+http://itm-vm.shidler.hawaii.edu/HDFS/ArchDocCommunication.html
