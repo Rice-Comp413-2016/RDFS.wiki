@@ -2,7 +2,7 @@
 
 **Lease** : A lock for writing on a specific file   
 
-**Heartbeat** : * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
+**Heartbeat** : [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
 
 **NameNode (NN)** : See NameNode overview 
 
@@ -28,4 +28,4 @@
 
 **Namespace** : The set of all filenames and all their corresponding INodes.
 
-**Operation (as used by the operation log)** : 
+**Operation (as used by the operation log)** : [List of ops](https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/FSEditLogOpCodes.java)
