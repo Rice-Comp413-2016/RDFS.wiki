@@ -1,4 +1,3 @@
-# Checksums
 Checksums are used to verify the integrity of data in HDFS.
 ## Usage
 Checksums are created by the client when they create a file.  The DataNode stores the checksum in the metadata block.
