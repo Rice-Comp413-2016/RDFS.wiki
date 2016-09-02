@@ -23,7 +23,7 @@
 
 **BlockReport** :
 
-**Ha** : 
+**High Availability (HA)** : A mode of operation HDFS in which two separate machines are configured as NameNodes, one designated as *Active* and the other *Standby*. The active NameNode manages all client operations and the standby NameNode acts as a slave maintaining enough state to serve as a fast failover.
 
 **Namespace** : The set of all filenames and all their corresponding INodes.
 
