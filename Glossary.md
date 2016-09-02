@@ -4,9 +4,9 @@
 
 **Heartbeat** :
 
-**NameNode** : See NameNode overview 
+**NameNode (NN)** : See NameNode overview 
 
-**DataNode** :
+**DataNode (DN)** :
 
 **INode** : Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas. One per file and folder.
 
