@@ -49,17 +49,46 @@ To handle all these tasks asynchronously, there are different daemons for each o
   * Stale- a block whose datanodes havent sent a recent block report
   * Invalid- a block that is set to be deleted by the namenode
   * Reconstruction- an under replicated block that is set to be restored to standard replication factor
+* Each of these states has a corresponding block class associated with it
 
-## Replication Thread
+
+##Block Reports
+Before data nodes can give their block reports they first have to request a block report lease by sending a heartbeat with the requestBlockReportLease field set
+* The leases are managed by the BlockReportLeaseManager
+  * It will award leases to data nodes which havent reported the longest first and it has a maximum number leases it can give out at any point in time
+    * This limit is in place to not overload the name node with block reports
+  * a data node can bypass the controls by sending a block report with a lease id of 0, which is always accepted by the name node
+
+After obtaining the lease, the data node sends the block report to the name node as a BlockListAsLong object.
+* The BlockReportProcessingThread handles all block reports
+  * it will call processReport() on each report to update the data node storage info
+    * this will calculate which blocks are corrupt, need reconstruction, are invalidated or are being constructed
+    * it will add the blocks to the corresponding block state lists which will be processed later
+
+## Replication
 private class ReplicationMonitor
 * This thread maintains that each block meets at least the minimum replication factor, if not it will add a replication job on the queue and handle when it is popped off. it is mostly managed with the Replication monitor, which periodically checks the replication factor of blocks.
 
 public BlocksWithLocations getBlocksWithLocations
 * it gets blocks and their locations with this method mostly, where it polls each datanode with a request to send their block list. Then it calculates the replication factor of each block and sees if any are under replicated
 
-## Corrupted Blocks
-private BlockToMarkCorrupt checkReplicaCorrupt
-This verifies if a specific block is corrupt or is under construction, corrupted blocks are then removed when the job is popped off by the thread.
+int computeDatanodeWork()  
+private void processPendingReconstructions() 
+void rescanPostponedMisreplicatedBlocks() 
+* these methods compute the replication work for the data nodes and then add the work to their queues stored in their DataNodeDescriptor. 
+* They are periodically called by the monitor
+
+## Corrupted Blocks 
+private BlockToMarkCorrupt checkReplicaCorrupt 
+* This verifies if a specific block is corrupt or is under construction, corrupted blocks are then removed when the data nodes process their block work for the cycle.
+
+## Storage Fragmentation Handler
+private class StorageInfoDefragmenter
+* this class compacts Block TreeSet that do not meet the minimum fill factor
+  * The tree is in DataNodeStorageInfo
+  * It compacts it by remaking the tree
+* it runs in a separate thread 
+
 
 ## Comments
 * How does the block manager interact with the DataNodes...it seems like there is a field datanodeManager, which I am guessing is used to poll each datanode? 
