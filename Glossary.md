@@ -18,7 +18,7 @@
 
 **Journal** :  a write-ahead log that records changes to HDFS.
 
-**Block** :
+**Block** : A file chunk of usually 64 MB that is stored on various data nodes based on its block placement policy
 
 **Lock (as used in NamespaceManager)** : a lock on certain metadata (like locking changing a directory name)
 
