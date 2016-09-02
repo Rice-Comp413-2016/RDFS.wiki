@@ -14,7 +14,7 @@
 
 **Checkpointing** : A periodic process, triggered either after a certain elapsed time since the last checkpoint or after a certain number of transactions to the editlog, which creates a new fsimage from an old fsimage and the editlog.
 
-**Snapshot** : A point-in-time copy of the contents of the filesystem
+**Snapshot** : A read-only point-in-time copy of the file system. Snapshots can be taken on a subtree of the file system or the entire file system. Some common use cases of snapshots are data backup, protection against user errors and disaster recovery.
 
 **Journal** :  a write-ahead log that records changes to HDFS.
   * What types of changes?
