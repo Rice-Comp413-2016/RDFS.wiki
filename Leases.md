@@ -32,6 +32,9 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
 
 Note: whoever handles writes and closing of files must interact with the lease manager (see below for outlines of those interactions)  
 
+- Client A deletes/renames file F
+   - Revoke all current leases associated with that file/directory 
+
 - Client A creates a file F
   - The lease for file F is given to Client A 
 
