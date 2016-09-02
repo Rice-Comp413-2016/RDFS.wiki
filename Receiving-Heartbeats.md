@@ -62,5 +62,4 @@ A DataNode fails to send a Heartbeat
  * no, they can be received during safemode
 * Does the heartbeat manager initiate replication if a datanode died?
  * Not really the HeartbeatManager. It's a command from the DataNodeManager. 
-
-*(Joe's comment): 'A DataNode can also request a full block report lease on itself via Heartbeat.' Is sending heartbeat message the only way to request a lease?
+* (Joe's comment): 'A DataNode can also request a full block report lease on itself via Heartbeat.' Is sending heartbeat message the only way to request a lease?
