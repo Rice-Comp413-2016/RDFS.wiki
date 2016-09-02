@@ -66,7 +66,7 @@ Checkpointing is triggered by one of the following conditions:
 1. if enough time has elapsed since the last checkpoint, as defined by `dfs.namenode.checkpoint.period`
 2. if enough new edit log transactions have accumulated, as defined by `dfs.namenode.checkpoint.txns`
 
-The checkpointing node periodically checks if either of these conditions are met (`dfs.namenode.checkpoint.check.period`), and if so, kicks off the checkpointing process.
+The checkpointing node periodically checks if either of these conditions are met (`dfs.namenode.checkpoint.check.period`), and if so, creates checkpoints of the namespace. It downloads fsimage and edits from the active NameNode, merges them locally, and uploads the new image back to the active NameNode. The Checkpoint node usually runs on a different machine than the NameNode since its memory requirements are on the same order as the NameNode. The Checkpoint node is started by bin/hdfs namenode -checkpoint on the node specified in the configuration file.
 
 The state of the NameNode can always be restored (after a crash, at start up, etc.) by using both the fsimage and the editlog. The fsimage is first loaded, then all of the operations in the editlog can be replayed to catch up to the most recent state of the namesystem.
 
@@ -103,4 +103,3 @@ Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is
 * What defines an operation 
 
    
-
