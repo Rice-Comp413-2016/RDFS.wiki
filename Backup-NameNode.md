@@ -1,5 +1,18 @@
 # Backup NameNode
-(NOTE THAT THIS IS *NOT* EQUIVALENT TO A SECONDARY NAMENODE! APACHE DEPRECATED SECONDARY NAMENODES IN FAVOR OF A BACKUP NAMENODE AND A CHECKPOINT NAMENODE)
+
+
+#### 
+Important terminology clarification:
+
+THE BACKUP NAMENODE IS **NOT** EQUIVALENT TO A SECONDARY NAMENODE!
+
+Rather, Apache _deprecated_ secondary namenodes, and REPLACED them with the "backup node" AND "checkpoint node", both of which will be hereafter referred to as "backup NameNode" and "Checkpoint NameNode".
+
+(From HADOOP-4539:
+* Checkpoint nodeCreates checkpoints of the name space
+* Backup node -Maintains the up-to-date state of the namespace by receiving edits from the name node)
+
+
 ## Overview
 Taken from the HDFS Users Guide (https://hadoop.apache.org/docs/r1.0.4/hdfs_user_guide.html#Backup+Node):
 The Backup node provides the same checkpointing functionality as the Checkpoint node, as well as maintaining an in-memory, up-to-date copy of the file system namespace that is always synchronized with the active NameNode state. Along with accepting a journal stream of file system edits from the NameNode and persisting this to disk, the Backup node also applies those edits into its own copy of the namespace in memory, thus creating a backup of the namespace.
