@@ -6,6 +6,9 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
 
 ## Data structures and methods:
 - FSNamesystem owns a LeaseManager
+- Methods for client to deal with leases
+  - renewLease(holder) : refresh the lease (should be done every minute as long as they want to use them) for 'holder'
+  - recoverLease(holder, path) : get a lease for the file at 'path' for the client 'holder' 
 - methods provided by FSNamesystem (which are mirrored in the LeaseManager) 
   - renewLeases(holder) : renews all leases owned by holder
   - addLease(holder, path) : adds a lease owned by holder for the file path
