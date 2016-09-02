@@ -1,6 +1,7 @@
 # BlockCommand
 
 This command is an instruction to a DataNode regarding some blocks under its control.  It tells the DataNode to do one of the following:
+
     * invalidate a set of indicated blocks
     * copy a set of indicated blocks to another DataNode
 
