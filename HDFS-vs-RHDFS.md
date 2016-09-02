@@ -5,3 +5,4 @@ Some brainstormed ideas:
 3.Concurrent append
 4.Look into finer grained block assignment? Look at DataNode health/capacity/hardware
 
+Questions:
