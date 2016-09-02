@@ -9,9 +9,15 @@ Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thre
 - Methods for client to deal with leases
   - renewLease(holder) : refresh the lease (should be done every minute as long as they want to use them) for 'holder'
   - recoverLease(holder, path) : get a lease for the file at 'path' for the client 'holder' 
-- methods provided by FSNamesystem (which are mirrored in the LeaseManager) 
+- Methods provided by FSNamesystem.java (which are mirrored in the LeaseManager) 
   - renewLease(holder) : refresh the lease (should be done every minute as long as they want to use them) for 'holder'
   - recoverLease(holder, path, clientMachine) : get a lease for the file at 'path' for the client 'holder' for the client machine 
+- Methods provided by LeaseManager.java
+  - addLease(holder, src) : same thing as recoverLease
+  - removeLease(inodeId) : removes the lease for the file pointed to by inodeId
+  - removeLease(holder, INodeFile) : same as above but with holder and src file
+  - reassignLease(Lease, InodeFile, newHolder) : give the lease for InodeFile to the newHolder
+  - renewLease(holder) : renew all leases held by holder  
 - methods provided by Lease.java (pretty much only touched by LeaseManager)
  - renew()
  - expiredHardLimit()
