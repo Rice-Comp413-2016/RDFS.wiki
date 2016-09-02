@@ -2,7 +2,7 @@
 
 **Lease** : A lock for writing on a specific file   
 
-**Heartbeat** :
+**Heartbeat** : See 
 
 **NameNode (NN)** : See NameNode overview 
 
