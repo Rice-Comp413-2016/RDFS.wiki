@@ -1,8 +1,5 @@
 ## Relevant classes and data structures
 DatanodeDescriptor: describes a DataNode; only exposed to the NameNode
-* pendingCached, a list of blocks to be cached
-* cached, a list of blocks that are already cached
-* pendingUncached, a list of blocks to remove from the cache
 * replicateBlocks, a queue of Block and DatanodeStorageInfo array pairs describing which blocks to replicate on which Storages
 
 DatanodeManager
