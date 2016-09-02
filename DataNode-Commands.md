@@ -4,7 +4,7 @@ The NameNode responds to heartbeats from the DataNode with, among other things, 
 
 The following commands may be sent:
 
-    * [RegisterCommand]
+    * [RegisterCommand](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/BlockCommand)
     * [BlockCommand](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/BlockCommand)
     * [BlockECReconstructionCommand](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/BlockECReconstructionCommand)
     * [BlockCachingCommand](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/BlockCachingCommand)
