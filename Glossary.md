@@ -12,9 +12,9 @@
 
 **Operation Log** : A file on disk that keeps track of all operations/edits of namenode metadata.
 
-**Checkpoint** : creates a new fsimage from an old fsimage and the editlog.
+**Checkpointing** : A periodic process, triggered either after a certain elapsed time since the last checkpoint or after a certain number of transactions to the editlog, which creates a new fsimage from an old fsimage and the editlog.
 
-**Snapshot** : 
+**Snapshot** : A point-in-time copy of the contents of the filesystem
 
 **Journal** :  a write-ahead log that records changes to HDFS.
   * What types of changes?
@@ -28,4 +28,3 @@
 **Namespace** : The set of all filenames and all their corresponding INodes.
 
 **Operation** : 
-
