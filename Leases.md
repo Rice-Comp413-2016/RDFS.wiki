@@ -5,15 +5,16 @@ Whenever a client application tries to write data into an existing file, we must
 Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thread that periodically examines the leases and determines which have expired is created during NameNode initiation in the FSNamesystem.java method activate(). Leases are kept in a TreeMap data structure that enables the mapping of path names to leases and clients to leases. DFSClient.java must be the one to renew its lease periodically. 
 
 ## Data structures and methods:
-- renewLeases(holder) : renews all leases owned by holder
-- addLease(holder, path) : adds a lease owned by holder for the file path
-- removeLease(holder, path) : removes the lease owned by holder for the file path 
-- removeAllLeases(holder) : removes all leases owned by holder 
-- renewAllLeases() : renew all leases managed by this subsystem
-- recoverLease(holder, src) : get the lease at src from this holder, so it can be used by someone else 
-  - if the file is already closed, then this returns true...otherwise, it tries and closes the file and gives the lease to the person who wants to recover it 
+- methods provided by LeaseManager.java
+  - renewLeases(holder) : renews all leases owned by holder
+  - addLease(holder, path) : adds a lease owned by holder for the file path
+  - removeLease(holder, path) : removes the lease owned by holder for the file path 
+  - removeAllLeases(holder) : removes all leases owned by holder 
+  - renewAllLeases() : renew all leases managed by this subsystem
+  - recoverLease(holder, src) : get the lease at src from this holder, so it can be used by someone else 
+    - if the file is already closed, then this returns true...otherwise, it tries and closes the file and gives the lease to the person who wants to recover it 
   - before the file is closed for lease recovery, it’s necessary to ensure that all replicas of the last block have the same length; this process is known as block recovery
-- methods provided by Lease
+- methods provided by Lease.java
  - renew()
  - expiredHardLimit()
  - expiredSoftLimit()
