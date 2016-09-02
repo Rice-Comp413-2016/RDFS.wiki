@@ -1,4 +1,3 @@
-# Inter-DataNode Communication
 DataNodes communicate using the InterDatanodeProtocol interface, which they implement. Through this interface, DataNodes can initialize and update replicas by interacting with ReplicaRecoveryInfo objects.
 
 ### Inter-Datanode Communication Protocol
