@@ -2,7 +2,7 @@
 
 **Lease** : A lock for writing on a specific file   
 
-**Heartbeat** : See 
+**Heartbeat** : * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
 
 **NameNode (NN)** : See NameNode overview 
 
