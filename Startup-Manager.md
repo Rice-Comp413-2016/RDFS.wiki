@@ -16,6 +16,8 @@ The namenode periodically receives both heartbeats and blockreports from the dat
 
 * "Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date." Is the startup manager responsible for this functionality or does it exist elsewhere (like do the Operation Log people have the functionality to replay transactions to get stuff up to date)
 
+Since there isn't really a "startup manager", this operation will be decoupled from the conception of a manager, and thus operation log people would have the same ability to replay the edit log onto an image. 
+
 ## Questions
 
 ## Classes
