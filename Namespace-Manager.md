@@ -69,7 +69,7 @@ INode stores the following information:
 3. Mod time
 4. Access time
 5. Permissions
-6. Quota (what is this?)
+6. Quota (2 types of quotas: name and space. Name quota: limit on number of files and directories rooted at any given inode. Space quota: as it sounds, a limit on the number of bytes consumed by files residing in the tree rooted at this directory)
 
 There are two primary types of INodes. 
 INodeFile:
@@ -98,4 +98,6 @@ Do INodes/BlockInfo contain info on which files are currently open/closed
 *  If a client attempts to write to a file F, you should maybe interact with LeaseManager to either 1) make sure this client has a lock for the file or 2) try and get the client a lock for the file, or is this not your job? 
 Yes, that's a good point: all namespace ops that also touch data will need to revoke outstanding leases.
 
+##References
 
+https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-hdfs/HdfsQuotaAdminGuide.html
