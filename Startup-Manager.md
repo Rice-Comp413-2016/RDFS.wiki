@@ -29,6 +29,5 @@ http://www.aosabook.org/en/hdfs.html
 http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
 
 ## Comments
-* Find the classes associated with some of this stuff
 * Talk to BlockManager to fledge out details of when to replicate/not replicate as a result of safe mode
 * "Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date." Is the startup manager responsible for this functionality or does it exist elsewhere (like do the Operation Log people have the functionality to replay transactions to get stuff up to date)
