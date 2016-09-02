@@ -10,6 +10,9 @@ After the conditions of step 4 are satisfied, the system exits safemode after wa
 
 A block report contains the block ID [unique id which identifies a block], the generation stamp [an integer that is incremented each time the block is appended to, to track versions] and the length [the size of the file] for each block replica the server hosts.
 
+* How do the datanodes know that they should send you their block reports...do you request them? 
+The namenode periodically receives both heartbeats and blockreports from the datanodes, thus there is no special method through which a namenode "requests" blockreports. The datanodes should be sending them periodically regardless of whether or not the namenode is down or up, so when the namenode comes back online it'll start receiving the blockreports again.
+
 ## Questions
 
 ## Classes
@@ -24,4 +27,3 @@ http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
 * Find the classes associated with some of this stuff
 * Talk to BlockManager to fledge out details of when to replicate/not replicate as a result of safe mode
 * "Reads the edit log (a file like fsimage) and applies all transactions therein to the in-memory representation of fsimage to get the file system metadata up to date." Is the startup manager responsible for this functionality or does it exist elsewhere (like do the Operation Log people have the functionality to replay transactions to get stuff up to date)
-* How do the datanodes know that they should send you their block reports...do you request them? 
