@@ -48,7 +48,7 @@ different constructs: "
  - uses EditLogOutputStream to write to disk
 
 - FSEditLog
- ##This class is pretty long and I'm still understanding how each method works##
+ **This class is pretty long and I'm still understanding how each method works**
  - Main class that maintains a log of the namespace modifications
  - State machine designs 
    - Uninitialized state at first
