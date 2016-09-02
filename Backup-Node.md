@@ -2,8 +2,7 @@
 
 
 #### 
-Important clarification:
-
+####Important clarification:
 The Backup Node is **NOT** the same thing as the Secondary NameNode (an older feature that we will not be using), nor is it a backup **Name**Node (note the absence of the word "name").
 
 Apache created "backup node" and "checkpoint node" when it decided to deprecate secondary name nodes. Note that in terms of functionality, it's actually not a backup at all in the sense of being the namenode's 'understudy.' 
@@ -11,8 +10,8 @@ Apache created "backup node" and "checkpoint node" when it decided to deprecate 
 The backup node will never swoop in and become a NameNode if the NameNode crashes. Rather, the backup name node is a node that logs edits the name node makes, literally creating and maintaining an up-to-date log that can be used as a backup in the event of something going horribly wrong).
 
 From HADOOP-4539:
-* Checkpoint nodeCreates checkpoints of the name space
-* Backup node -Maintains the up-to-date state of the namespace by receiving edits from the name node
+* Checkpoint Node: Creates checkpoints of the name space
+* Backup Node: Maintains the up-to-date state of the namespace by receiving edits from the name node
 
 
 ## Overview
