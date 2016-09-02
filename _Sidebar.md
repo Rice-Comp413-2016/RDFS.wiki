@@ -24,7 +24,6 @@
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
         * Documentation 
             * Interfacing with NameNode
-                * [Receiving Commands from NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Commands-from-NameNode)
                 * [Initialization and Handshake](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Initialization-and-Handshake)
                 * [Sending Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Sending-Heartbeats)
                 * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
