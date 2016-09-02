@@ -5,7 +5,7 @@ Whenever a client application tries to write data into an existing file, we must
 Leases are managed by FSNamesystem.java and LeaseManager.java. The separate thread that periodically examines the leases and determines which have expired is created during NameNode initiation in the FSNamesystem.java method activate(). Leases are kept in a TreeMap data structure that enables the mapping of path names to leases and clients to leases. DFSClient.java must be the one to renew its lease periodically. 
 
 ## Data structures and methods:
--FSNamesystem owns a LeaseManager
+- FSNamesystem owns a LeaseManager
 - methods provided by FSNamesystem (which are mirrored in the LeaseManager) 
   - renewLeases(holder) : renews all leases owned by holder
   - addLease(holder, path) : adds a lease owned by holder for the file path
