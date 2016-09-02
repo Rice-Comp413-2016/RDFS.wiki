@@ -1,3 +1,1 @@
-# Initialization and Handshake
-
 Stub.
