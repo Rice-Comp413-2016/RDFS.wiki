@@ -60,6 +60,36 @@ The namespace information and file->chunk mapping must be durable, which means t
     - Serialize and record all FSDirectories, which contain INode objects for each file and folder.
     - Return and release locks.
 
+## INode Data Structure
+The directory state is stored in a tree-like structure of INodes. The basic 
+INode stores the following information:
+
+1. Name
+2. Parent
+3. Mod time
+4. Access time
+5. Permissions
+6. Quota (what is this?)
+
+There are two primary types of INodes. 
+INodeFile:
+1. BlockInfo List 
+2. Replication factor
+3. Block sizes
+4. Which block to currently append to
+
+INodeDirectory:
+1. Children
+
+INodeFile stores an array of BlockInfo about a given file
+BlockInfo contains information on:
+1. Replication factor
+2. Block collection id
+3. DataNode Storage Info: (which nodes it is held on)
+
+Question: 
+Do INodes/BlockInfo contain info on which files are currently open/closed
+
 ## Questions
 
 ## Comments
