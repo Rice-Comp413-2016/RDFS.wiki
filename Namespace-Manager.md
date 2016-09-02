@@ -73,12 +73,14 @@ INode stores the following information:
 
 There are two primary types of INodes. 
 INodeFile:
+
 1. BlockInfo List 
 2. Replication factor
 3. Block sizes
 4. Which block to currently append to
 
 INodeDirectory:
+
 1. Children
 
 INodeFile stores an array of BlockInfo about a given file
