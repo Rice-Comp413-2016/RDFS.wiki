@@ -17,7 +17,6 @@
 **Snapshot** : A read-only point-in-time copy of the file system. Snapshots can be taken on a subtree of the file system or the entire file system. Some common use cases of snapshots are data backup, protection against user errors and disaster recovery.
 
 **Journal** :  a write-ahead log that records changes to HDFS.
-  * What types of changes?
 
 **Block** :
 
