@@ -51,6 +51,7 @@ The namespace information and file->chunk mapping must be durable, which means t
    - For rename or delete, ensure F exists. For creation, ensure F does not exist.
     - Acquire a write lock on F, and a read lock on the containing folder.
     - Perform the rename, delete, or create operation.
+    - Revoke all current leases to F.
     - Ensure that the operation log commits the change.
     - Return and release locks.
 - Snapshot system decides to create a snapshot of the namespace.
@@ -63,6 +64,7 @@ The namespace information and file->chunk mapping must be durable, which means t
 
 ## Comments
 *  If a client attempts to write to a file F, you should maybe interact with LeaseManager to either 1) make sure this client has a lock for the file or 2) try and get the client a lock for the file, or is this not your job? 
+Yes, that's a good point: all namespace ops that also touch data will need to revoke outstanding leases.
 
 * Does the NameSpace manager keep track of which files are opened and closed? Is that a usecase? 
 
