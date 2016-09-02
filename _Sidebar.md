@@ -11,7 +11,7 @@
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary)
         * Documentation 
-            * [Backup Node](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-NameNode)
+            * [Backup Node](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-Node)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
             * [Receiving Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Heartbeats)
             * [Leases](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Leases)
