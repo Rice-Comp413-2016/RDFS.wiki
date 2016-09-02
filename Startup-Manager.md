@@ -17,6 +17,11 @@ The namenode periodically receives both heartbeats and blockreports from the dat
 
 ## Classes
 
+* NameNode.java - 
+* FSNameSystem.java - loads FSImage from disk and maintains filesystem metadata
+* FSImage.java - 
+* FSEditLog.java - 
+
 ## References
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://hortonworks.com/blog/understanding-namenode-startup-operations-in-hdfs/
