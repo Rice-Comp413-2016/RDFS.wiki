@@ -21,9 +21,9 @@ different constructs: "
 * checkpoint: The persistent record of the image stored in the NameNode's local native filesystem. 
 * journal: a write-ahead log that records changes to HDFS.
 
-**Difference between checkpoint and Journal:** 
+**Difference between checkpoint and operation log:** 
 * checkpoint is stored on disk and will **not** be changed by the NameNode; a new file is written when a checkpoint is created during restart, when requested by the administrator, or by the CheckpointNode. 
-* journal (operation log) is also stored on disk and will be used together with checkpoint to fully recover a namenode.
+* operation log is a file that stores all operations that hdfs perform, starting from a transactionId. This file is constantly written and flushed to disk. In case of namenode failure, the most recent checkpoint and operation log will be used together to recover a namenode.
 
 ## Main Classes
 **At a high level: FSEditLog uses JournalManager to manage several journals, and writes all transactions to disk using EditLogOutputStream.**
