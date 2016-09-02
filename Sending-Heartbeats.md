@@ -1,11 +1,11 @@
 # Sending Heartbeats
 
-* DataNodes start sending [heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) as soon as they have completed the handshake with the namenode
-* DataNodes send heartbeats every 3 seconds (by default).
-* Heartbeats are sent until shutdown or refreshNamenodes (effectively a restart)
+DataNodes start sending [heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) as soon as they have completed the handshake with the namenode
+* sent every 3 seconds (by default).
+* heartbeats are sent until shutdown or refreshNamenodes (effectively a restart)
 * BPServiceActor.offerService() sends the heartbeats
-* The heartbeat is constructed using HeartbeatRequestProto.Builder
-* The Datanode requests a full block report lease if a block report is due
+* heartbeats are constructed using HeartbeatRequestProto.Builder
+* the Datanode requests a full block report lease as part of the heartbeat if a block report is due
 
 Upon receiving the HeartbeatResponseProto response from the NameNode, the DataNode:
 * creates a HeartbeatResponse using the response from the NameNode
