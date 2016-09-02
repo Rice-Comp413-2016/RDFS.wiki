@@ -1,5 +1,3 @@
-# Sending Heartbeats
-
 DataNodes start sending [heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) as soon as they have completed the handshake with the namenode
 * sent every 3 seconds (by default).
 * heartbeats are sent until shutdown or refreshNamenodes (effectively a restart)
