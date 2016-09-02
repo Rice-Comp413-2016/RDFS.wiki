@@ -1,5 +1,3 @@
-> # DataNode Commands
-
 The NameNode responds to heartbeats from the DataNode with, among other things, a list of commands to be executed. (See [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats).)
 
 The following commands may be sent:
