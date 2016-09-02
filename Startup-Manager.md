@@ -20,10 +20,10 @@ The namenode periodically receives both heartbeats and blockreports from the dat
 
 ## Classes
 
-* NameNode.java - 
-* FSNameSystem.java - loads FSImage from disk and maintains filesystem metadata
-* FSImage.java - 
-* FSEditLog.java - 
+* NameNode.java - not *exactly* related, but the initialization here sets the ball rolling for all the other stuff to happen (there is no startup manager really - this all just happens at bootstrap time of NameNode)
+* FSNameSystem.java - maintains filesystem metadata (holds a reference to FSImage)
+* FSImage.java - responsible for actually reading the image from the disk 
+* FSEditLog.java - responsible for reading the edit log from the disk and maintaining filesystem events
 
 ## References
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
