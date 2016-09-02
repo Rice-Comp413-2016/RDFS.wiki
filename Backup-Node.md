@@ -3,11 +3,14 @@
 
 #### 
 ####Important clarification:
-The Backup Node is **NOT** the same thing as the Secondary NameNode (an older feature that we will not be using), nor is it a backup **Name**Node (note the absence of the word "name").
+The Backup Node is **NOT** the same thing as the Secondary NameNode (an older feature that we will not be using).
 
-Apache created "backup node" and "checkpoint node" when it decided to deprecate secondary name nodes. Note that in terms of functionality, it's actually not a backup at all in the sense of being the namenode's 'understudy.' 
+Apache created "backup node" and "checkpoint node" when it decided to deprecate secondary name nodes. Note that in terms of functionality, a standard "backup node" is not a 'backup' in the sense of being the namenode's 'understudy.' 
 
-The backup node will never swoop in and become a NameNode if the NameNode crashes. Rather, the backup name node is a node that logs edits the name node makes, literally creating and maintaining an up-to-date log that can be used as a backup in the event of something going horribly wrong).
+A standard backup node will never swoop in and become a NameNode if the NameNode crashes. Rather, the backup name node is a node that keeps track of edits the name node makes, literally creating and maintaining an up-to-date log that can be used as the latest namespace state in the event of the name-node dying).
+
+If you wanted a backup node that CAN swoop in to become the active namenode, you are looking for StandbyNode (which is a backup node that additionally also has this feature).
+More terminology definitions available here: https://issues.apache.org/jira/secure/attachment/12400631/StreamEditsToBN.pdf
 
 From HADOOP-4539:
 * Checkpoint Node: Creates checkpoints of the name space
@@ -31,3 +34,5 @@ Taken from the HDFS Users Guide (https://hadoop.apache.org/docs/r1.0.4/hdfs_user
 Use of a Backup node provides the option of running the NameNode with no persistent storage, delegating all responsibility for persisting the state of the namespace to the Backup node. To do this, start the NameNode with the -importCheckpoint option, along with specifying no persistent storage directories of type edits dfs.name.edits.dir for the NameNode configuration.
 
 For a complete discussion of the motivation behind the creation of the Backup node and Checkpoint node, see HADOOP-4539.
+
+![](https://issues.apache.org/jira/secure/attachment/12393006/image001.gif)
