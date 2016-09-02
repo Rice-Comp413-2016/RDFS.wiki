@@ -20,6 +20,8 @@
 
 **Block** :
 
+**Lock (as used in NamespaceManager)** : a lock on certain metadata (like locking changing a directory name)
+
 **BlockReport** : a simple datatype used by the datanode to tell the namenode what blocks it has replicated
 
 **High Availability (HA)** : A mode of operation HDFS in which two separate machines are configured as NameNodes, one designated as *Active* and the other *Standby*. The active NameNode manages all client operations and the standby NameNode acts as a slave maintaining enough state to serve as a fast failover.
