@@ -4,9 +4,9 @@
 #### 
 Important terminology clarification:
 
-THE BACKUP NAMENODE IS **NOT** EQUIVALENT TO A SECONDARY NAMENODE!
+THE BACKUP NODE IS **NOT** EQUIVALENT TO A SECONDARY NAMENODE, NOR A BACKUP NAMENODE! It's not a backup at all in the sense of being the namenode's 'understudy.' The backup node will never swoop in and become a NameNode if the NameNode crashes. (Rather, the backup name node is a node that logs edits the name node makes, literally creating a log that can be used as a backup in the event of something going horribly wrong).
 
-Rather, Apache _deprecated_ secondary namenodes, and REPLACED them with the "backup node" AND "checkpoint node", both of which will be hereafter referred to as "backup NameNode" and "Checkpoint NameNode".
+Rather, Apache _deprecated_ secondary namenodes, and REPLACED them with the "backup node" AND "checkpoint node"
 
 (From HADOOP-4539:
 * Checkpoint nodeCreates checkpoints of the name space
