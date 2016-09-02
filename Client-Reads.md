@@ -3,3 +3,11 @@ In order for a client to read a file from HDFS, the client first contacts the Na
 The client then calls read() on the FSDataInputStream which connects to closest DataNode for the first block in the file. The data is streamed from the DataNode directly back to the client.  
 
 If the end of the block is read, the FSDataInputStream will find the closest DataNode containing the next block, calling the NameNode for this information as necessary, of the file and continue to stream data back directly to the client. 
+
+
+
+
+Reference material: 
+http://data-flair.training/blogs/hadoop-hdfs-data-read-and-write-operations/
+https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
+http://itm-vm.shidler.hawaii.edu/HDFS/ArchDocCommunication.html
