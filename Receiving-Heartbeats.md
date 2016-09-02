@@ -35,9 +35,9 @@ A DataNode sends a [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wi
 A DataNode fails to send a Heartbeat
 * HeartbeatManager has a monitor thread that checks Heartbeats every 5s
 * the monitor thread:
- * counts the number of stale DataNodes and storages
+ * counts the number of stale DataNodes and storages and stores the counts in DatanodeManager
  * removes dead DataNodes from the DatanodeManager's datanodeMap and HeartbeatManager's datanodes
-  * a DataNode is dead if a Heartbeat hasn't been received for heartbeatExpireInterval
+   * a DataNode is dead if a Heartbeat hasn't been received for heartbeatExpireInterval
  * if a storage failed, removes blocks associated with the storage from BlockManager
 
 ## Questions
