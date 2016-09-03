@@ -31,6 +31,5 @@
                 * [Client Reads](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Reads)
                 * [Client Writes](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Writes)
                 * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
-                * [Other Client Actions](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Other-Client-Actions)
             * Interfacing with other DataNodes
                 * [Inter-DataNode Replica Propagation](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Inter-DataNode-Replica-Propagation)
