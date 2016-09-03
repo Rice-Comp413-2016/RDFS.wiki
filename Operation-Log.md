@@ -5,16 +5,18 @@ directory tree, file permissions, and the mapping of files to block IDs. It’s
 important that this metadata (and all changes to it) are safely persisted to
 stable storage for fault tolerance. The filesystem metadata is stored in two
 different constructs: "
-### fsimage
+### FsImage
 * represents a point-in-time copy of the FS's metadata
 * efficient to read, but unsuitable for making small incremental updates, since
   it is on disk
 
-### editlog
+### EditLog
 * whenever the namespace is modified, the editlog is updated to reflect that
   change
 
-In GFS: "The operation log contains a historical record of critical metadata changes." In HDFS, the combination of the fsimage and the edit log achieve the same goal.
+In GFS: "The operation log contains a historical record of critical metadata changes." In HDFS, the combination of the FsImage and the EditLog achieve the same goal.
+
+It is important to note that the FsImage and the EditLog are stored as regular files in the host filesystem, but they also have in-memory representations to allow for fast access. When the NameNode starts up, it reads the FsImage and EditLog from disk, applies all the transactions from the EditLog to the in-memory representation of the FsImage, and flushes out this new version into a new FsImage on disk. It can then truncate the old EditLog because its transactions have been applied to the persistent FsImage. This process is called a checkpoint (see section below).
 
 ## Several key concepts
 * inodes: Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas.
