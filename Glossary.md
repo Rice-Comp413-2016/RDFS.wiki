@@ -10,7 +10,11 @@
 
 **INode** : Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas. One per file and folder.
 
-**Operation Log** : A file on disk that keeps track of all operations/edits of namenode metadata.
+**Operation Log** : The "Operation Log" is a GFS concept defined as: "a historical record of critical metadata changes". In HDFS there are two constructs which keep track of all operations/edits of name node metadata, the EditLog and the FsImage
+
+**EditLog** : A transaction log which persistently records every change that occurs to file system metadata
+
+**FsImage** : A file containing the entire file system namespace, including the mapping of blocks to files and file system properties
 
 **Checkpointing** : A periodic process, triggered either after a certain elapsed time since the last checkpoint or after a certain number of transactions to the editlog, which creates a new fsimage from an old fsimage and the editlog.
 
