@@ -90,6 +90,7 @@ Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is
 * Successive snapshots only consume as much disk space as the size of the delta between the current state of the filesystem and the previous snapshot
 * Nested snapshottable directories are not allowed, that is if a directory is already set to be snapshot, then no sub-directory of that directory can be snapshot
 
+** TODO: maybe snapshots should be moved somewhere else
 
 ## Questions:
 - How does FSEditLog interact with namenode? 
