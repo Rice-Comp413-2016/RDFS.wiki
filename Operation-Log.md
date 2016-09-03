@@ -11,7 +11,7 @@ different constructs: "
   it is on disk
 
 ### EditLog
-* whenever the namespace is modified, the editlog is updated to reflect that
+* whenever the namespace is modified, the EditLog is updated to reflect that
   change
 
 In GFS: "The operation log contains a historical record of critical metadata changes." In HDFS, the combination of the FsImage and the EditLog achieve the same goal.
@@ -68,15 +68,15 @@ It is important to note that the FsImage and the EditLog are stored as regular f
 Checkpointing is triggered by one of the following conditions:
 
 1. if enough time has elapsed since the last checkpoint, as defined by `dfs.namenode.checkpoint.period`
-2. if enough new edit log transactions have accumulated, as defined by `dfs.namenode.checkpoint.txns`
+2. if enough new EditLog transactions have accumulated, as defined by `dfs.namenode.checkpoint.txns`
 
-The checkpointing node periodically checks if either of these conditions are met (`dfs.namenode.checkpoint.check.period`), and if so, creates checkpoints of the namespace. It downloads fsimage and edits from the active NameNode, merges them locally, and uploads the new image back to the active NameNode. The Checkpoint node usually runs on a different machine than the NameNode since its memory requirements are on the same order as the NameNode. The Checkpoint node is started by bin/hdfs namenode -checkpoint on the node specified in the configuration file.
+The checkpointing node periodically checks if either of these conditions are met (`dfs.namenode.checkpoint.check.period`), and if so, creates checkpoints of the namespace. It downloads FsImage and edits from the active NameNode, merges them locally, and uploads the new image back to the active NameNode. The Checkpoint node usually runs on a different machine than the NameNode since its memory requirements are on the same order as the NameNode. The Checkpoint node is started by bin/hdfs namenode -checkpoint on the node specified in the configuration file.
 
-The state of the NameNode can always be restored (after a crash, at start up, etc.) by using both the fsimage and the editlog. The fsimage is first loaded, then all of the operations in the editlog can be replayed to catch up to the most recent state of the namesystem.
+The state of the NameNode can always be restored (after a crash, at start up, etc.) by using both the FsImage and the EditLog. The FsImage is first loaded, then all of the operations in the EditLog can be replayed to catch up to the most recent state of the namesystem.
 
 ![](http://blog.cloudera.com/wp-content/uploads/2014/02/checkpointing2.png)
 
-**Checkpointing creates a new fsimage from an old fsimage and the editlog**
+**Checkpointing creates a new FsImage from an old FsImage and the EditLog**
 
 Since checkpointing is an I/O- and CPU-intensive operation, during a checkpoint:
 * the namesystem needs to restrict concurrent access from other users
@@ -106,7 +106,5 @@ Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is
 * Not clear on what operations are added to the journal -- only metadata operations, or also stuff like read/write? If the latter, how do we have that information if the client can communicate directly with the datanodes to read/write (which is how I understand it). 
     - Only the metadata associated with the client's operation is recorded. Since the NN maintains the file to block mapping and the block to DN mapping, if an operation (a write for example) affects that information, than those internally managed data structures will also be updated. For example, if a client writes to a file, but there is more data to write than can fit in the existing block(s) associated with the file, a new block will need to be associated with that file. I think is the sort of information that is managed by the NN in the OpLog, but we will need to do some more research to figure out the exact semantics of how this works and what the actual format of the OpLog is.
 * What defines an operation 
-    - An operation is any filesystem action that modifies the state of the filesystem. The editlog OPs are implemented in the [FSEditLogOP.java](https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/FSEditLogOp.java) class.
+    - An operation is any filesystem action that modifies the state of the filesystem. The EditLog OPs are implemented in the [FSEditLogOP.java](https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/FSEditLogOp.java) class.
  - Complete list can be found here https://github.com/apache/hadoop/blob/trunk/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/FSEditLogOpCodes.java
-
-   
