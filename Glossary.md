@@ -1,5 +1,3 @@
-**fsImage**
-
 **Chunk** : See block
 
 **Lease** : A lock for writing on a specific file   
