@@ -14,6 +14,8 @@ different constructs: "
 * whenever the namespace is modified, the editlog is updated to reflect that
   change
 
+In GFS: "The operation log contains a historical record of critical metadata changes." In HDFS, the combination of the fsimage and the edit log achieve the same goal.
+
 ## Several key concepts
 * inodes: Namenode internal structure that record attributes like permissions, modification and access times, namespace and disk space quotas.
   - are inodes on a per file basis? PETER: yes, one INode per file and folder
