@@ -61,7 +61,7 @@ In GFS: "The operation log contains a historical record of critical metadata cha
    - each journal is responsible for one directory
  - supports synchronization
 
-## Checkpointing
+# Checkpointing
 
 Checkpointing is triggered by one of the following conditions:
 
@@ -81,7 +81,7 @@ Since checkpointing is an I/O- and CPU-intensive operation, during a checkpoint:
 * rather than pausing the active NameNode to perform a checkpoint, HDFS defers it to either the SecondaryNameNode or Standby NameNode, depending on whether NameNode high-availability is configured
 * the mechanics of checkpointing differs depending on if NameNode high-availability is configured, see [here](http://blog.cloudera.com/blog/2014/03/a-guide-to-checkpointing-in-hadoop/) for more details
 
-## Snapshots
+# Snapshots
 Whereas a checkpoint is a point-in-time copy of the operation log, a snapshot is a point-in-time copy of the actual contents of the filesystem.
 
 * Snapshots can be taken of a sub-tree of the filesystem, or the entire filesystem
