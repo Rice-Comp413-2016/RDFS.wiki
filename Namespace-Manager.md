@@ -49,11 +49,11 @@ The namespace information and file->chunk mapping must be durable, which means t
 
 - Client wants to read a file F at position p for l bytes.
   - FSNamesytem::getBlockLocations
-   - acquires read lock on FSNamesystem
-   - acquires read lock on FSDirectory
-   - asks the BlockManager for the blocks corresponding to the segment to be read in F
-   - releases read lock on FSDirectory
-   - releases read lock on FSNamesystem
+    - acquires read lock on FSNamesystem
+     - acquires read lock on FSDirectory
+     - asks the BlockManager for the blocks corresponding to the segment to be read in F
+     - releases read lock on FSDirectory
+     - releases read lock on FSNamesystem
 
 - Client wants to open or close some file F.
  - Namespace manager must:
