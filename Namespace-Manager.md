@@ -35,6 +35,26 @@ Not all of these functions necessarily belong to the Namespace Manager, but we m
 The namespace information and file->chunk mapping must be durable, which means that we must coordinate with the Operation Log. A set of possible Edits will have to be determined for us to correctly rebuild the metadata on NameNode server restart. 
 
 ## Use Cases
+- Client wants to create a file F with replication factor R and block size B. 
+ - FSNamesystem::startFileInt
+   - acquires a write lock on FSNamesytem
+    - checks that R is within the acceptable bounds set by BlockManager
+    - checks that B is not smaller than minBlockSize
+    - acquires a write lock on FSDirectory
+    - creates ancestor directories specified in the path, if they don't exist
+    - creates a new INodeFile for F and adds it to FSDirectory
+    - LeaseManager creates a lease for F and client
+    - releases the write lock on FSDirectory
+    - releases the write lock on FSNamesystem
+
+- Client wants to read a file F at position p for l bytes.
+ - FSNamesytem::getBlockLocations
+  - acquires read lock on FSNamesystem
+   - acquires read lock on FSDirectory
+   - asks the BlockManager for the blocks corresponding to the segment to be read in F
+   - releases read lock on FSDirectory
+   - releases read lock on FSNamesystem
+
 - Client wants to open or close some file F.
  - Namespace manager must:
   - Ensure F exists.
