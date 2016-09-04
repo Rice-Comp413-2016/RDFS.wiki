@@ -4,7 +4,9 @@ A: yes
 
 Question for PETER: The BlockManager and BlockMap are also inherently tied to the INodes. So we will have to work closely with the BlockManager team to make sure we are properly tracking the block -> file and file -> block mappings.  (is this true?) Oh, no I was wondering if it was true that our code touches block manager lol.
 
+Question: Do we actually need to acquire a read lock on F's INode when reading a file? It seems like we just lock on FSNamesytem and FSDir. 
 
+Note: Creating a file can ... create a file or overwrite one. 
 
 # Namespace Manager 
 ## Overview
