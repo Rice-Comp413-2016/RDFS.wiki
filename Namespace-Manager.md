@@ -48,8 +48,8 @@ The namespace information and file->chunk mapping must be durable, which means t
     - releases the write lock on FSNamesystem
 
 - Client wants to read a file F at position p for l bytes.
- - FSNamesytem::getBlockLocations
-  - acquires read lock on FSNamesystem
+  - FSNamesytem::getBlockLocations
+   - acquires read lock on FSNamesystem
    - acquires read lock on FSDirectory
    - asks the BlockManager for the blocks corresponding to the segment to be read in F
    - releases read lock on FSDirectory
