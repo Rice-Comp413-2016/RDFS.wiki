@@ -77,6 +77,8 @@ Note: whoever handles writes and closing of files must interact with the lease m
 - How does the lease manager and recovering a lease interact with the block manager and recovering a block? (see link below for some info) 
 
 ## Other:
+The lease manager has to recover leases for a file F when the hard limit expires or when another client tries to take over the lease from the current owner who's soft limit has expired.
+
 - Algorithm to recover a lease for a file F ( http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/)
   - Get the DataNodes which contain the last block of f.
   - Assign one of the DataNodes as the primary DataNode p.
