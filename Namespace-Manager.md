@@ -14,6 +14,7 @@ FSImage: A persisted version of the file system state that is used for checkpoin
 
 FSNamesystem: does the actual bookkeeping work for the DataNodes.
 It tracks several important tables. 
+
 1)  valid fsname --> blocklist  (kept on disk, logged)
 2)  Set of all valid blocks (inverted #1)
 3)  block --> machinelist (kept in memory, rebuilt dynamically from reports)
