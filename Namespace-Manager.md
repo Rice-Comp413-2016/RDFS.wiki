@@ -84,14 +84,14 @@ INode stores the following information:
 6. Quota (2 types of quotas: name and space. Name quota: limit on number of files and directories rooted at any given inode. Space quota: as it sounds, a limit on the number of bytes consumed by files residing in the tree rooted at this directory)
 
 There are two primary types of INodes. 
-INodeFile:
+INodeFile, which tracks:
 
 1. BlockInfo List 
 2. Replication factor
 3. Block sizes
 4. Which block to currently append to
 
-INodeDirectory:
+INodeDirectory, which tracks:
 
 1. Children
 
