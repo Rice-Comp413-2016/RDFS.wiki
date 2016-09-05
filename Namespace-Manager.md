@@ -78,12 +78,13 @@ Most use cases of FSNamesystem (the primary class for the Namespace Manager) fol
 The directory state is stored in a tree-like structure of INodes. The basic 
 INode stores the following information:
 
-1. Name
-2. Parent
-3. Mod time
-4. Access time
-5. Permissions
-6. Quota (2 types of quotas: name and space. Name quota: limit on number of files and directories rooted at any given inode. Space quota: as it sounds, a limit on the number of bytes consumed by files residing in the tree rooted at this directory)
+1. Id
+2. Name
+3. Parent
+4. Mod time
+5. Access time
+6. Permissions
+7. Quota (2 types of quotas: name and space. Name quota: limit on number of files and directories rooted at any given inode. Space quota: as it sounds, a limit on the number of bytes consumed by files residing in the tree rooted at this directory)
 
 There are two primary types of INodes. 
 INodeFile, which tracks:
