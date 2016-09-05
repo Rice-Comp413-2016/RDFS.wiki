@@ -105,6 +105,8 @@ BlockInfo contains information on:
 1. Replication factor
 2. Block collection id
 3. DataNode Storage Info: (which nodes it is held on)
+4. Block UC (under construction) state
+   1. http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/
 
 Question: 
 Do INodes/BlockInfo contain info on which files are currently open/closed
