@@ -13,7 +13,8 @@ When a client requests to read a file from HDFS, the client first communicates w
 6. When the client is finished reading, the client calls close() on the FSDataInputStream.
 
 ##Main Data Structures/Relevant Classes##
-1. DistributedFileSystem 
+1. DistributedFileSystem - Implementation of the abstract FileSystem for the DFS system. This object is the way end-user code interacts with a Hadoop DistributedFileSystem.
+
 2. DFSClient
 3. ClientNamenodeProtocol (still need to find exactly which methods used)
 4. DfsClientConfig
