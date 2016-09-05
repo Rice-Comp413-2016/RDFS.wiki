@@ -13,14 +13,14 @@ The namespace information and file->chunk mapping must be durable, which means t
 
 Most use cases of FSNameSystem (the primary class for the Namespace Manager) follow a similar pattern:
 
-1. Acquire a write lock on the FSNameSystem
+1. Acquire a read/write lock on the FSNameSystem
 2. Throw an exception if the operation is not allowed with the HA context
 3. Throw an exception if the NameNode is still in safe mode
 4. Run the actual operation: createSnapshot, delete, mkdir, etc...
-   1. Acquire the corresponding directory write lock
+   1. Acquire the corresponding directory read/write lock
    2. Run the operation
-   3. Release the corresponding directory write lock
-5. Release FSNameSystem write lock
+   3. Release the corresponding directory read/write lock
+5. Release FSNameSystem read/write lock
 6. Sync the edit log which was likely modified by task 4.2 (Run the operation)
 
 ### Use Cases Examples
