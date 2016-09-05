@@ -63,6 +63,9 @@ It is important to note that the FsImage and the EditLog are stored as regular f
    - each journal is responsible for one directory
  - supports synchronization
 
+- FSEditLogLoader
+  - This class Load an edit log, and apply the changes to the in-memory structure.
+  - recover fsimage and editlog.
 # Checkpointing
 
 Checkpointing is triggered by one of the following conditions:
