@@ -105,6 +105,7 @@ INodeDirectory:
 
 INodeFile stores an array of BlockInfo about a given file
 BlockInfo contains information on:
+
 1. Replication factor
 2. Block collection id
 3. DataNode Storage Info: (which nodes it is held on)
