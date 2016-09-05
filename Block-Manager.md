@@ -90,7 +90,7 @@ private class StorageInfoDefragmenter
 * How do we know whether a block is corrupt? 
 * What is block reconstruction? 
 
-### Prudhvi's Comments:
+**Prudhvi's Comments:**
 * Should enumerate all the possible replica states, as you did with block states, see [here](http://itm-vm.shidler.hawaii.edu/HDFS/ArchDocDecomposition.html)
   * Current, Corrupt, On a failed DataNode, Out of date, Under construction
 * Discuss what parts of block management are done by the NameNode and what parts are done by the DataNode
