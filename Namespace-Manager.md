@@ -9,6 +9,19 @@ The namespace manager will work closely with the Operation Log to ensure that al
 The namespace information and file->chunk mapping must be durable, which means that we must coordinate with the Operation Log. A set of possible Edits will have to be determined for us to correctly rebuild the metadata on NameNode server restart. 
 
 ## Use Cases
+
+Most use cases of FSNameSystem (the primary class for the Namespace Manager) follow a similar pattern:
+
+1. Acquire a write lock on the FSNameSystem
+2. Throw an exception if the operation is not allowed with the HA context
+3. Throw an exception if the NameNode is still in safe mode
+4. Run the actual operation: createSnapshot, delete, mkdir, etc...
+   1. Acquire the corresponding directory write lock
+   2. Run the operation
+   3. Release the corresponding directory write lock
+5. Release FSNameSystem write lock
+6. Sync the edit log which was likely modified by task 4.2 (Run the operation)
+
 - Client wants to create a file F with replication factor R and block size B. 
  - FSNamesystem::startFileInt
    - acquires a write lock on FSNamesytem
