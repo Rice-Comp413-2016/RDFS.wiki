@@ -8,7 +8,7 @@ The first block report is sent immediately after the DataNode registration. Subs
 
 ## Block Report Lease
 
-Before data nodes can give their block reports they first have to request a block report lease by sending a heartbeat with the requestBlockReportLease field set
+Before data nodes can give their block reports they first have to request a block report lease by sending a [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) with the requestBlockReportLease field set
 * The leases are managed by the BlockReportLeaseManager
   * It will award leases to data nodes which havent reported the longest first and it has a maximum number leases it can give out at any point in time
     * This limit is in place to not overload the name node with block reports
