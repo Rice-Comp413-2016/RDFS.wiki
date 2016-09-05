@@ -49,7 +49,7 @@ The namespace information and file->chunk mapping must be durable, which means t
     - releases the write lock on FSDirectory
     - releases the write lock on FSNamesystem
 
-- Client wants to read a file F at position p for l bytes.
+- Client wants to locate a segment of File F from position P to P + L.
   - FSNamesytem::getBlockLocations
     - acquires read lock on FSNamesystem
      - acquires read lock on FSDirectory
@@ -57,26 +57,32 @@ The namespace information and file->chunk mapping must be durable, which means t
      - releases read lock on FSDirectory
      - releases read lock on FSNamesystem
      - returns the blocks, sorted by distance to the client
+- Client wants to delete a Source S.
+  - Acquire FSNameSystem write lock
+  - Check whether we are in safe mode
+  - Run FSDirDeleteOp.delete
+    - Check directory permissions
+    - Recursively delete the directory from the lowest files/directories and moving up the directory structure
+        - Delete Directory:
+            - Acquire Directory write lock
+            - Check if we have permissions to delete
+            - Modify snapshot tracking for the deleted directory
+            - Delete the INode
+            - Update the edit logs with the delete operation
+            - Remove the files from BlockManager:
+            - Invalidate the blocks
+            - Remove leases and INodes for this directory
+        - Delete File:
+            - Acquire File write lock
+            - Modify snapshot tracking for the deleted files
+            - Update the edit logs with the delete operation
+            - Remove the files from BlockManager:
+            - Invalidate the blocks
+            - Remove leases and INodes for this directory
+  - Sync the edit log
+  - Release FSNameSystem write lock
+  - Lazy removal of blocks with removeBlocks()
 
-- Client wants to open or close some file F.
- - Namespace manager must:
-  - Ensure F exists.
-  - Acquire the read lock for INode of F.
-  - Check permissions for the client's access to the file and revoke if inadequate
-  - Release locks.
-- Client attempts to read or write some file F.
- - Namespace manager must:
-   - Ensure that F exists.
-    - Acquire a read lock the INode record for F.
-    - Translate F into a collection of block numbers and return, releasing locks..
-- Client attempts to rename, delete or create a file or folder F.
- - Namespace manager must:
-   - For rename or delete, ensure F exists. For creation, ensure F does not exist.
-    - Acquire a write lock on F, and a read lock on the containing folder.
-    - Perform the rename, delete, or create operation.
-    - Revoke all current leases to F.
-    - Ensure that the operation log commits the change.
-    - Return and release locks.
 - Snapshot system decides to create a snapshot of the namespace.
  - Namespace manager must:
    - Acquire read locks on all files and folders.
