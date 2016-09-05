@@ -6,6 +6,7 @@
     * Common
         * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
         * [DataNode Commands](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Commands)
+        * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
     * NameNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
@@ -26,7 +27,6 @@
             * Interfacing with NameNode
                 * [Initialization and Handshake](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Initialization-and-Handshake)
                 * [Sending Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Sending-Heartbeats)
-                * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
             * Interfacing with Client
                 * [Client Reads](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Reads)
                 * [Client Writes](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Client-Writes)
