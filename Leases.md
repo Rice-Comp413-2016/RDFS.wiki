@@ -92,6 +92,7 @@ NameNode commit changes to edit log.
 ## Question
 - How does the lease manager interact with the DataNode
  - Can a DataNode request a lease, or does a client have to request a lease. 
+ - JOSEPH: Why would data node ever need a lease?
 
 
 
