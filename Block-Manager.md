@@ -53,17 +53,8 @@ To handle all these tasks asynchronously, there are different daemons for each o
 
 
 ##Block Reports
-Before data nodes can give their block reports they first have to request a block report lease by sending a heartbeat with the requestBlockReportLease field set
-* The leases are managed by the BlockReportLeaseManager
-  * It will award leases to data nodes which havent reported the longest first and it has a maximum number leases it can give out at any point in time
-    * This limit is in place to not overload the name node with block reports
-  * a data node can bypass the controls by sending a block report with a lease id of 0, which is always accepted by the name node
 
-After obtaining the lease, the data node sends the block report to the name node as a BlockListAsLong object.
-* The BlockReportProcessingThread handles all block reports
-  * it will call processReport() on each report to update the data node storage info
-    * this will calculate which blocks are corrupt, need reconstruction, are invalidated or are being constructed
-    * it will add the blocks to the corresponding block state lists which will be processed later
+See [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
 
 ## Replication
 private class ReplicationMonitor
