@@ -21,24 +21,25 @@ HDFS employs a "write-once-read-many" model to optimize for throughput. Files in
 ##Main Data Structures/Relevant Classes##
 1. DistributedFileSystem - Implementation of the abstract FileSystem for the DFS system. This object is the way end-user code interacts with a Hadoop DistributedFileSystem.
 
-*  public FSDataOutputStream create(Path f, FsPermission permission,
+    * public FSDataOutputStream create(Path f, FsPermission permission,
       boolean overwrite, int bufferSize, short replication, long blockSize,
       Progressable progress) throws IOException 
 
 2. DFSClient - DFSClient can connect to a Hadoop Filesystem and perform basic file tasks.  It uses the ClientProtocol to communicate with a NameNode daemon, and connects directly to DataNodes to read/write block data.Hadoop DFS users should obtain an instance of DistributedFileSystem, which uses DFSClient to handle filesystem tasks.
 
-*Create a new dfs file with the specified block replication with write-progress reporting and return an output stream for writing into the file.
-
-public DFSOutputStream create(String src, FsPermission permission,
+    *Create a new dfs file with the specified block replication with write-progress reporting and return an     output stream for writing into the file.
+    public DFSOutputStream create(String src, FsPermission permission,
       EnumSet<CreateFlag> flag, boolean createParent, short replication,
       long blockSize, Progressable progress, int buffersize,
       ChecksumOpt checksumOpt) throws IOException
 
 3. ClientNamenodeProtocol (still need to find exactly which methods used)
-4. DfsClientConfig - Contains client configuration properties (more detail needed)
-5. FSDataInputStream - Object client uses to communicate with DataNodes during reads and writes
 
-* public int read(long position, byte[] buffer, int offset, int length) throws IOException
+4. DfsClientConfig - Contains client configuration properties (more detail needed)
+
+5. FSDataOutputStream - Object client uses to communicate with DataNodes during writes
+
+    
 
 ##Reference materials## 
 http://data-flair.training/blogs/hadoop-hdfs-data-read-and-write-operations/
