@@ -15,11 +15,11 @@ FSImage: A persisted version of the file system state that is used for checkpoin
 FSNamesystem: does the actual bookkeeping work for the DataNodes.
 It tracks several important tables. 
 
-1)  valid fsname --> blocklist  (kept on disk, logged)
-2)  Set of all valid blocks (inverted #1)
-3)  block --> machinelist (kept in memory, rebuilt dynamically from reports)
-4)  machine --> blocklist (inverted #2)
-5)  LRU cache of updated-heartbeat machines
+1.  valid fsname --> blocklist  (kept on disk, logged)
+2.  Set of all valid blocks (inverted #1)
+3.  block --> machinelist (kept in memory, rebuilt dynamically from reports)
+4.  machine --> blocklist (inverted #2)
+5.  LRU cache of updated-heartbeat machines
 
 Not all of these functions necessarily belong to the Namespace Manager, but we must be aware of all the changes and how they are persisted / accessed. 
 
