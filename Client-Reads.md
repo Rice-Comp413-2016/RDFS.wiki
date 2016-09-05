@@ -27,7 +27,7 @@ When a client requests to read a file from HDFS, the client first communicates w
 
 3. ClientNamenodeProtocol (still need to find exactly which methods used)
 4. DfsClientConfig - Contains client configuration properties (more detail needed)
-5. FSDataInputStream - Object client uses to communicate with DataNodes during reads and writes
+5. FSDataInputStream - Object client uses to communicate with DataNodes during reads 
 
 * public int read(long position, byte[] buffer, int offset, int length) throws IOException
 
