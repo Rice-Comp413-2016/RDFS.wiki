@@ -15,14 +15,25 @@ When a client requests to read a file from HDFS, the client first communicates w
 ##Main Data Structures/Relevant Classes##
 1. DistributedFileSystem - Implementation of the abstract FileSystem for the DFS system. This object is the way end-user code interacts with a Hadoop DistributedFileSystem.
 
-2. DFSClient
+* public FSDataInputStream open(Path f, final int bufferSize) throws IOException
+
+2. DFSClient - DFSClient can connect to a Hadoop Filesystem and perform basic file tasks.  It uses the ClientProtocol to communicate with a NameNode daemon, and connects directly to DataNodes to read/write block data.Hadoop DFS users should obtain an instance of DistributedFileSystem, which uses DFSClient to handle filesystem tasks.
+    
+   Create an input stream that obtains a nodelist from the
+   namenode, and then reads from all the right places.  Creates
+   inner subclass of InputStream that does the right out-of-band
+   work.
+  * public DFSInputStream open(String src, int buffersize, boolean verifyChecksum) throws IOException
+
 3. ClientNamenodeProtocol (still need to find exactly which methods used)
-4. DfsClientConfig
-5. FSDataInputStream
+4. DfsClientConfig - Contains client configuration properties (more detail needed)
+5. FSDataInputStream - Object client uses to communicate with DataNodes during reads and writes
+
+* public int read(long position, byte[] buffer, int offset, int length) throws IOException
 
 
 
-Reference material: 
+**Reference materials** 
 
 1. http://data-flair.training/blogs/hadoop-hdfs-data-read-and-write-operations/
 
