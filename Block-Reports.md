@@ -14,7 +14,7 @@ Before data nodes can give their block reports they first have to request a bloc
     * This limit is in place to not overload the name node with block reports
   * a data node can bypass the controls by sending a block report with a lease id of 0, which is always accepted by the name node
 
-After obtaining the lease, the data node sends the block report to the name node as a BlockListAsLong object.
+After obtaining the lease, the DataNode sends the block report to the NameNode as as list of StorageBlockReport objects (although to be technical, for sending over the newtork the report is repackaged into a BlockReportRequestProto, which the NameNode converts back to a list of StorageBlockReports).
 * The BlockReportProcessingThread handles all block reports
   * it will call processReport() on each report to update the data node storage info
     * this will calculate which blocks are corrupt, need reconstruction, are invalidated or are being constructed
