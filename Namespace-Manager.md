@@ -11,9 +11,9 @@ The namespace information and file->chunk mapping must be durable, which means t
 ## Use Cases 
 ### Use Cases Overview
 
-Most use cases of FSNameSystem (the primary class for the Namespace Manager) follow a similar pattern:
+Most use cases of FSNamesystem (the primary class for the Namespace Manager) follow a similar pattern:
 
-1. Acquire a read/write lock on the FSNameSystem
+1. Acquire a read/write lock on the FSNamesystem
 2. Throw an exception if the operation is not allowed with the HA context
 3. Throw an exception if the NameNode is still in safe mode
 4. Run the actual operation: createSnapshot, delete, mkdir, etc...
@@ -27,7 +27,7 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
 
 - Client wants to create a file F with replication factor R and block size B. 
  - FSNamesystem::startFileInt
-   - acquires a write lock on FSNamesytem
+   - acquires a write lock on FSNamesystem
     - checks that R is within the acceptable bounds set by BlockManager
     - checks that B is not smaller than minBlockSize
     - acquires a write lock on FSDirectory
@@ -38,7 +38,7 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
     - releases the write lock on FSNamesystem
 
 - Client wants to locate a segment of File F from position P to P + L.
-  - FSNamesytem::getBlockLocations
+  - FSNameSystem::getBlockLocations
     - acquires read lock on FSNamesystem
      - acquires read lock on FSDirectory
      - asks the BlockManager for the blocks corresponding to the segment to be read in F
@@ -46,7 +46,8 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
      - releases read lock on FSNamesystem
      - returns the blocks, sorted by distance to the client
 - Client wants to delete a Source S.
-  - acquire FSNameSystem write lock
+  - FSNamesystem::delete
+  - acquire write lock on FSNamesystem 
   - recursively delete the directory from the lowest files/directories and moving up the directory structure
       - delete Directory:
           - acquire Directory write lock
@@ -63,14 +64,15 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
           - update the edit logs with the delete operation
           - invalidate the files in BlockManager:
           - remove leases and INodes for this directory
-  - release FSNameSystem write lock
+  - release FSNamesystem write lock
   - lazy removal of blocks with removeBlocks()
 
-- Snapshot system decides to create a snapshot of the namespace.
- - Namespace manager must:
-   - Acquire read locks on all files and folders.
-    - Serialize and record all FSDirectories, which contain INode objects for each file and folder.
-    - Return and release locks.
+- Snapshot system decides to create a snapshot of the namespace. Note that this only captures the NameSpace component of snapshotting. The actual data snapshot is performed by SnapshotManager.
+ - FSNamesystem::createSnapshot
+   - acquire a write lock on FSNamesystem 
+   - acquire a write lock on the top level directory
+   - call SnapshotManager::createSnapshot on the top level directory
+   - release the write lock on the top level directory 
 
 ## INode Data Structure
 The directory state is stored in a tree-like structure of INodes. The basic 
