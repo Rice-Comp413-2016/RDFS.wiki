@@ -46,30 +46,25 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
      - releases read lock on FSNamesystem
      - returns the blocks, sorted by distance to the client
 - Client wants to delete a Source S.
-  - Acquire FSNameSystem write lock
-  - Check whether we are in safe mode
-  - Run FSDirDeleteOp.delete
-    - Check directory permissions
-    - Recursively delete the directory from the lowest files/directories and moving up the directory structure
-        - Delete Directory:
-            - Acquire Directory write lock
-            - Check if we have permissions to delete
-            - Modify snapshot tracking for the deleted directory
-            - Delete the INode
-            - Update the edit logs with the delete operation
-            - Remove the files from BlockManager:
-            - Invalidate the blocks
-            - Remove leases and INodes for this directory
-        - Delete File:
-            - Acquire File write lock
-            - Modify snapshot tracking for the deleted files
-            - Update the edit logs with the delete operation
-            - Remove the files from BlockManager:
-            - Invalidate the blocks
-            - Remove leases and INodes for this directory
-  - Sync the edit log
-  - Release FSNameSystem write lock
-  - Lazy removal of blocks with removeBlocks()
+  - acquire FSNameSystem write lock
+  - recursively delete the directory from the lowest files/directories and moving up the directory structure
+      - delete Directory:
+          - acquire Directory write lock
+          - check if we have permissions to delete
+          - modify snapshot tracking for the deleted directory
+          - delete the INode
+          - update the edit logs with the delete operation
+          - remove the files from BlockManager:
+          - invalidate the blocks
+          - remove leases and INodes for this directory
+      - delete File:
+          - acquire File write lock
+          - modify snapshot tracking for the deleted files
+          - update the edit logs with the delete operation
+          - invalidate the files in BlockManager:
+          - remove leases and INodes for this directory
+  - release FSNameSystem write lock
+  - lazy removal of blocks with removeBlocks()
 
 - Snapshot system decides to create a snapshot of the namespace.
  - Namespace manager must:
