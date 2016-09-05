@@ -108,7 +108,7 @@ Do INodes/BlockInfo contain info on which files are currently open/closed
 ## Questions
 
 ## Comments
-*  If a client attempts to write to a file F, you should maybe interact with LeaseManager to either 
+If a client attempts to write to a file F, you should maybe interact with LeaseManager to either 
 
 1. make sure this client has a lock for the file or 
 2. try and get the client a lock for the file, or is this not your job? Yes, that's a good point: all namespace ops that also touch data will need to revoke outstanding leases.
