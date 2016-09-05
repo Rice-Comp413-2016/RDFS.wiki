@@ -8,7 +8,8 @@ The namespace manager will work closely with the Operation Log to ensure that al
 
 The namespace information and file->chunk mapping must be durable, which means that we must coordinate with the Operation Log. A set of possible Edits will have to be determined for us to correctly rebuild the metadata on NameNode server restart. 
 
-## Use Cases
+## Use Cases 
+### Use Cases Overview
 
 Most use cases of FSNameSystem (the primary class for the Namespace Manager) follow a similar pattern:
 
@@ -21,6 +22,8 @@ Most use cases of FSNameSystem (the primary class for the Namespace Manager) fol
    3. Release the corresponding directory write lock
 5. Release FSNameSystem write lock
 6. Sync the edit log which was likely modified by task 4.2 (Run the operation)
+
+### Use Cases Examples
 
 - Client wants to create a file F with replication factor R and block size B. 
  - FSNamesystem::startFileInt
