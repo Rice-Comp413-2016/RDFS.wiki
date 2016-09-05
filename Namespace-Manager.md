@@ -93,6 +93,7 @@ INodeFile, which tracks:
 2. Replication factor
 3. Block sizes
 4. Which block to currently append to
+5. Whether the file is under construction (do more work on figuring out what this means)
 
 INodeDirectory, which tracks:
 
