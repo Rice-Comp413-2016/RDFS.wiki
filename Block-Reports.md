@@ -4,7 +4,7 @@ A DataNode identifies block replicas in its possession to the NameNode by sendin
 * generation stamp 
 * length
 
-The first block report is sent immediately after the DataNode registration. Subsequent block reports are sent every hour and provide the NameNode with an up-to-date view of where block replicas are located on the cluster.
+The first block report is sent immediately after the DataNode registration. Subsequent block reports are sent every 6 hours by default (or hour according to some articles, but 6 according to our research) and provide the NameNode with an up-to-date view of where block replicas are located on the cluster.
 
 ## Block Report Lease
 
