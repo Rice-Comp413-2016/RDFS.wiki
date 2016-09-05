@@ -41,7 +41,7 @@ HDFS employs a "write-once-read-many" model to optimize for throughput. Files in
 
     
 
-##Reference materials## 
+##Reference materials
 http://data-flair.training/blogs/hadoop-hdfs-data-read-and-write-operations/
 https://hadoop.apache.org/docs/r1.2.1/hdfs_design.html
 http://itm-vm.shidler.hawaii.edu/HDFS/ArchDocCommunication.html
