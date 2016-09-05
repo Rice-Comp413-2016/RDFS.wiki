@@ -89,3 +89,10 @@ private class StorageInfoDefragmenter
 * What is a LocatedBlock? (It seems like this will be a shared data structure amongst different groups and it seems like the BlockManager often creates it)
 * How do we know whether a block is corrupt? 
 * What is block reconstruction? 
+
+### Prudhvi's Comments:
+* Should enumerate all the possible replica states, as you did with block states, see [here](http://itm-vm.shidler.hawaii.edu/HDFS/ArchDocDecomposition.html)
+  * Current, Corrupt, On a failed DataNode, Out of date, Under construction
+* Discuss what parts of block management are done by the NameNode and what parts are done by the DataNode
+* How does block recovery work?
+* I've seen different sources indicate different possible block and replica states. For example this [page](http://blog.cloudera.com/blog/2015/02/understanding-hdfs-recovery-processes-part-1/) lists: under construction, under recovery, committed, and complete as the block states. It also lists: finalized, replica being written, replica waiting to be recovered, replica under recovery, and temporary as replica states. This differs from the the states in this wiki, so we should try to figure out a single consolidated list for all the possible states.
