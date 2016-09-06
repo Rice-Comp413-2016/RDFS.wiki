@@ -36,3 +36,9 @@ http://www.aosabook.org/en/hdfs.html
 
 http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
 
+## Comments
+###Abhishek's Comments
+* Why does it wait 30 seconds before going out of safe mode? What does it do in that time?
+* Does the client have any sort of access to the filesystem while the name node is in safemode? Can it still read files in safe mode?
+* What will happen if a client tries to create or modify a file while in safe mode? will the operations be discarded? Or will they be queued to be processed after the name node is out of safe mode?
+
