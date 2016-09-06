@@ -40,23 +40,45 @@ To handle all these tasks asynchronously, there are different daemons for each o
        * Upgrade Domain- refines default to ensure all three blocks have unique upgrade domains
     * Rack Fault Tolerant- places all blocks on different racks
   * public DatanodeStorageInfo[] chooseTarget() does the calculations
+* BlockStoragePolicy
+  * It defines how a specific block should be stored on a data node
+  * It is basically a wrapper of constants that the data node processes to determine where to store the block
 
-## Block States
+## Block and Replica States
 * A block can be marked one of many states
-  * Under Construction- a new block has been made but has not been replicated enough times yet
-  * Corrupted- a block that has been written to but the timestamps on the block and its BlockInfo object do not match up
-    * a block and all its replicas must have this problem to be considered corrupt
-  * Stale- a block whose datanodes havent sent a recent block report
-  * Invalid- a block that is set to be deleted by the namenode
-  * Reconstruction- an under replicated block that is set to be restored to standard replication factor
-* Each of these states has a corresponding block class associated with it
+  * Under Construction- a new block has been allocated but it has not been filled up and sufficiently replicated
+    * Complete- a block has recently been replicated sufficiently and will not be modified again
+      * It will be not be considered under construction at this point
+    * Commited- the client has reported all bytes have been written but not enough replicas have completed
+    * Under Recovery- when a lease to file expires and the block is not complete, it goes through a recovery process to synchronize the contents among all replicas
+    * Replicas for Under Construction blocks have different states too
+      * Finalized- the replica and its contents have been verified and will not be modified again
+        * It will be considered fully constructed at this point
+      * RBW- the replica is being written to by the client
+      * RWR- the replica is waiting to be recovered
+      * RUR- the replica is undergoing recovery
+      * Temporary- it is a temporary replica created only for replication and relocation purposes
+  * After the block and its replicas have been fully constructed, it can be one of these states
+    * Complete or Finalized- discussed above
+    * Corrupted- a block that has been written to but the timestamps on the block and its BlockInfo object do not match up nor do the checksums on the block verify it.
+      * a block and all its replicas must have this problem to be considered corrupt
+    * Stale- a block whose datanodes havent sent a recent block report
+    * Invalid- a block that is set to be deleted by the namenode
+    * Low Redundancy- a block that is under replicated
+    * PendingReconstruction- an under replicated block that is set to be restored to standard replication factor
+      * a block that is under construction will not be considered for reconstruction
+    * Live- the block is on a fully functioning data node
+    * Read Only- blocks are initially this state during startup
+    * Excess- an extra replication of the block that will be scheduled for deletion soon
+    * Decommissioned- block is on a data node that is decommissioned or about to be so.
+* Each of these states has a corresponding block class or enum to signify it
 
 
 ##Block Reports
 
 See [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
 
-## Replication
+## Replication/Reconstruction
 private class ReplicationMonitor
 * This thread maintains that each block meets at least the minimum replication factor, if not it will add a replication job on the queue and handle when it is popped off. it is mostly managed with the Replication monitor, which periodically checks the replication factor of blocks.
 
