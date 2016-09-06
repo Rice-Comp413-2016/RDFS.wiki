@@ -35,4 +35,7 @@ Use of a Backup node provides the option of running the NameNode with no persist
 
 For a complete discussion of the motivation behind the creation of the Backup node and Checkpoint node, see HADOOP-4539.
 
+![](http://itm-vm.shidler.hawaii.edu/HDFS/AddressSpaces.jpg)
+![](http://saphanatutorial.com/wp-content/uploads/2014/06/Hadoop-Course-5.jpg)
 ![](https://issues.apache.org/jira/secure/attachment/12393006/image001.gif)
+![](http://3.bp.blogspot.com/-kk2kboIDhLY/T_HbVQZ-jFI/AAAAAAAAA_o/tVEqt_5VH5w/s640/secondarynamenode.png)
