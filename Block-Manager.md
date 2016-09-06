@@ -58,7 +58,7 @@ To handle all these tasks asynchronously, there are different daemons for each o
       * RWR- the replica is waiting to be recovered
       * RUR- the replica is undergoing recovery
       * Temporary- it is a temporary replica created only for replication and relocation purposes
-  * After the block and its replicas have been fully constructed, it can be one of these states
+  * After the block and its replicas have been fully constructed, it can be any of these States
     * Complete or Finalized- discussed above
     * Corrupted- a block that has been written to but the timestamps on the block and its BlockInfo object do not match up nor do the checksums on the block verify it.
       * a block and all its replicas must have this problem to be considered corrupt
