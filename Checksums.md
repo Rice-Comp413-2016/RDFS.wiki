@@ -4,7 +4,8 @@ Checksums are used to verify the integrity of data in HDFS.
 ##Use Cases##
 
 ###File Creation###
-Checksums are created by the client when they create a file. The DataNode stores the checksum in the metadata block.
+Checksums are created (for each block) by the client when they create a file. The create() method is called with a ChecksumOpt object, which specifies the options for the checksum. The options are then passed to the createChecksum() method on the DfsClientConfig object held by the DFSClient.
+The DataNode stores the checksums in the metadata files corresponding to each block.
 
 ###Appends###
 To do
