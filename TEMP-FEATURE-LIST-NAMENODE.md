@@ -1,0 +1,23 @@
+IN:
+Checkpointing
+Heartbeats
+Enforcing replication
+Nameystem
+Finding stale and corrupted blocks
+
+OUT:
+Appends (and Truncates)
+Leases
+HA
+Permissions
+Erasure Encoding
+
+POTENTIAL FEATURES:
+Async Operations
+Tiered Storage (wtf is this)
+Create a file with a specific size 
+In memory files (1 of the 3 replicas always in memory)
+
+KINDA FEATURES:
+Immutable paths (no renames, deletes...?)
+Immutable files (write once)
