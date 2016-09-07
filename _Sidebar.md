@@ -11,6 +11,8 @@
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary)
+        * Specification
+            * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TempSpec)
         * Documentation 
             * [Backup Node](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-Node)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
@@ -21,7 +23,6 @@
             * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
             * [NameNode Metrics](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Metrics)
          * Specification
-            * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TempSpec)
     * DataNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
