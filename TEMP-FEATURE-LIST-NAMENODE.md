@@ -1,30 +1,37 @@
 NN
-* IN:
+
+
+IN:
 * Checkpointing
 * Heartbeats
 * Enforcing replication
 * Nameystem
 * Finding stale and corrupted blocks
 
-* OUT:
+
+OUT:
 * Appends (and Truncates)
 * Leases
 * HA
 * Permissions
 * Erasure Encoding
 
-* POTENTIAL FEATURES:
+
+POTENTIAL FEATURES:
 * Async Operations
 * Tiered Storage (wtf is this)
 * Create a file with a specific size 
 * In memory files (1 of the 3 replicas always in memory)
 
-* KINDA FEATURES:
+
+KINDA FEATURES:
 * Immutable paths (no renames, deletes...?)
 * Immutable files (write once)
 
 DN:
-* IN:
+
+
+IN:
 * Block reports
 * Heartbeats
 * Handshake/registration
@@ -32,10 +39,11 @@ DN:
 * Checksums
 * Replication/Recovery
 
-* OUT:
+OUT:
 * Permissions
 
-* POTENTIAL FEATURES:
+
+POTENTIAL FEATURES:
 * Cache bypassing + Cox/Rixner paper
 * Erasure Coding
 * Striping
