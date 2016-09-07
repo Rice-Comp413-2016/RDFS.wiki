@@ -12,7 +12,7 @@
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary)
         * Specification
-            * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TempSpec)
+            * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TEMP-FEATURE-LIST-NAMENODE)
         * Documentation 
             * [Backup Node](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-Node)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
