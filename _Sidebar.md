@@ -20,6 +20,8 @@
             * [Operation Log](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Operation-Log)
             * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
             * [NameNode Metrics](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Metrics)
+         * Specification
+            * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TempSpec)
     * DataNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
