@@ -42,14 +42,3 @@ A DataNode fails to send a Heartbeat
  * removes dead DataNodes from the DatanodeManager's datanodeMap and HeartbeatManager's datanodes
    * a DataNode is dead if a Heartbeat hasn't been received for heartbeatExpireInterval
  * if a storage failed, removes blocks associated with the storage from BlockManager
-
-## Questions
-
-## Comments
-* How often does a DataNode need to send a Heartbeat
- * 5s!
-* Are heartbeats only expected once we are out of safemode
- * no, they can be received during safemode
-* Does the heartbeat manager initiate replication if a datanode died?
- * Not really the HeartbeatManager. It's a command from the DataNodeManager. 
-* (Joe's comment): 'A DataNode can also request a full block report lease on itself via Heartbeat.' Is sending heartbeat message the only way to request a lease?
