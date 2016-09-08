@@ -36,4 +36,4 @@
                 * [Checksums](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Checksums)
             * Interfacing with other DataNodes
                 * [Inter-DataNode Recovery Information](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Inter-DataNode-Recovery-Information)
-                * [Inter-DataNode Block Transfer]()
+                * [Inter-DataNode Block Transfer](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Inter-DataNode-Block-Transfer)
