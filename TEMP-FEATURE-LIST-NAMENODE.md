@@ -24,6 +24,7 @@ POTENTIAL FEATURES:
 * Async Operations
 * Tiered Storage (wtf is this)
 * Create a file with a specific size 
+   * What if the file needs to be bigger than the specified size? 
 * In memory files (1 of the 3 replicas always in memory)
 
 
