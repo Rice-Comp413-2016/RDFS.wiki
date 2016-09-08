@@ -18,7 +18,9 @@ The VolumeScanner then adds the Block to its list of suspectedBlocks and recentS
 At the end of that, the resultHandler is called with the block with either an error code or null. This object is a ScanResultHandler object. Therein, if there is no exception code, the ScanResultHandler logs the success and exits. If there is, it is processed and logged. If the block was not found in the dataset, no error is thrown. If the file was not found, this is most likely due to a race condition in the write. If this was truly an error, the directory scanning will handle it. In other cases, the bad blocks are reported using DataNode's reportBadBlocks method. This essentially reports the bad blocks the NameNode using the BPOfferService.
 
 ### General I/O Exceptions
-During a general IOException, the method checkDiskErrorAsync is called, which leads to starting the checkDiskErrorThread.
+During a general IOException, the method checkDiskErrorAsync is called, which leads to starting the checkDiskErrorThread. This eventually calls the checkDiskError method (in a continuous loop). This tries to remove the unhealthy volumes from the DataNode.
+
+At that point, the handleDiskError method is called. This essentially sends the error report to the NameNodes. If the DataNode still has enough volumes, the DataNode just schedules a block report and returns. Otherwise, this symbolizes a fatal error.
 
 ## In Code
 ### Inter-Datanode Protocol (IDNP) Classes
