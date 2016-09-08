@@ -14,6 +14,7 @@ OUT:
   * Once a file is written to and closed, it is only available for read
      * Is it possible to read a file while its being written to? 
 * Leases
+  * If a file is write-once, then Leases are unnecessary 
 * HA
 * Permissions
 * Erasure Encoding
