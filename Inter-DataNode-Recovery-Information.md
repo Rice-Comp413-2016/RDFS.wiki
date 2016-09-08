@@ -1,4 +1,4 @@
-DataNodes communicate using the InterDatanodeProtocol interface, which they implement. Through this interface, DataNodes can initialize and update replicas by interacting with ReplicaRecoveryInfo objects.
+DataNodes communicate recovery information using the InterDatanodeProtocol interface, which they implement. Through this interface, DataNodes can initialize and update replica meta-information by interacting with ReplicaRecoveryInfo objects.
 
 ### Inter-Datanode Communication Protocol
 DataNodes communicate for replication initialization and updating purposes using an interface called InterDatanodeProtocol. The DataNode object itself is an InterDatanodeProtocol by virtue of implementing the interface.
@@ -9,12 +9,11 @@ The inter-DataNode interface functionality is performed mainly by FsDatasetSpi o
 ### Replica Information Objects
 ReplicaRecoveryInfo objects have a block, by virtue of extending the abstract object Block. They contain information about the replica state, the block ID, the length of the disk, and other statistical data about the block and replica.
 
-The implementation for the FsDatasetSpi interface performs update replication recovery as follows. The replica information (ReplicaRecoveryInfo) is retrieved from mapping of volumes. Multiple checks are performed to ensure the state of the replica is correct. The replica length is updated and the blocks are copied.
+The implementation for the FsDatasetSpi interface performs update recovery as follows. The replica information (ReplicaRecoveryInfo) is retrieved from mapping of volumes. Multiple checks are performed to ensure the state of the replica is correct. The replica length is updated and the blocks are copied.
 
 The implementation for the FsDatasetSpi interface performs initialization of replica recovery (ReplicaRecoveryInfo) as follows. Any writers to the replica are stopped. The state of the replica is checked for correctness. Finally, the initialized ReplicaRecoveryInfo object is returned.
 
-### Transferring Replica Blocks
-In the DataNode object, there exists a method called transferReplicaForPipelineRecovery. These method takes as input the block to transfer, an array of DataNode information objects -- called targets -- (telling the DataNode which DataNodes to target for the transfer), an array of storage types for the targets, and the client name.
+There are also several replica state objects which help provide information on the status of replica recovery information. Among these, there exist ReplicaInPipeline, ReplicaWaitingToBeRecovered, ReplicaUnderRecovery, ReplicaBeingWritten, and FinalizedReplica objects.
 
 ## In Code
 ### Inter-Datanode Protocol (IDNP) Classes
