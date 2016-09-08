@@ -11,6 +11,8 @@ IN:
 
 OUT:
 * Appends (and Truncates)
+  * Once a file is written to and closed, it is only available for read
+     * Is it possible to read a file while its being written to? 
 * Leases
 * HA
 * Permissions
