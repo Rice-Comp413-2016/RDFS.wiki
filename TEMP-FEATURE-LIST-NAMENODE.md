@@ -11,8 +11,6 @@ IN:
 
 OUT:
 * Appends (and Truncates)
-  * Once a file is written to and closed, it is only available for read
-     * Is it possible to read a file while its being written to? 
 * Leases
   * If a file is write-once, then Leases are unnecessary 
 * HA
@@ -30,8 +28,10 @@ POTENTIAL FEATURES:
 
 KINDA FEATURES:
 * Immutable paths (no renames, deletes...?)
+   * This means we would not need to worry about locking the namesystem 
 * Immutable files (write once)
-
+   * Once a file is written to and closed, it is only available for read
+     * Is it possible to read a file while its being written to? 
 DN:
 
 
