@@ -1,6 +1,4 @@
-DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive. 
-
-**Datanode Heartbeat** : [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
+DataNodes periodically send [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats) messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive and provide high-level statistics about the DataNode. 
 
 ## Relevant classes and data structures
 DatanodeDescriptor: describes a DataNode; only exposed to the NameNode
