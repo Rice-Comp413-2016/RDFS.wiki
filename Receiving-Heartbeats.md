@@ -1,7 +1,5 @@
 DataNodes periodically send Heartbeat messages to the NameNode. The Heartbeat messages indicate that the DataNode is still alive. 
 
-Please refer to datanode Heartbeat wiki for detailed info about Heartbeat messages. (As John's suggested, we want to reduce duplicates so everything will be up-to-date)
-
 **Datanode Heartbeat** : [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
 
 ## Relevant classes and data structures
@@ -20,7 +18,7 @@ Blockmanager
 
 ## Use cases
 
-A DataNode sends a [Heartbeat](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
+A DataNode sends a Heartbeat
 * NameNodeRpcServer receives the Heartbeat
  * FSNamesystem handles the Heartbeat
    * BlockManager reports how many transmissions are available for this DataNode
