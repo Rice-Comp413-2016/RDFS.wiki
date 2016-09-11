@@ -7,15 +7,14 @@
         * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
         * [DataNode Commands](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Commands)
         * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
-    * NameNode
-        * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Teams-and-Structure)
-        * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
+    * [NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary)
         * Specification
             * [Tuesday Night Discussion](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/TEMP-FEATURE-LIST-NAMENODE)
         * Documentation 
             * [Backup Node](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Backup-Node)
             * [Block Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Manager)
+            * [Centralized Caching](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Centralized-Caching)
             * [Receiving Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Receiving-Heartbeats)
             * [Leases](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Leases)
             * [Namespace Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Namespace-Manager)
