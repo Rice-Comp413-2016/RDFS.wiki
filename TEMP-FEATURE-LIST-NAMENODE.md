@@ -26,6 +26,7 @@ POTENTIAL FEATURES:
    * Preallocate chunks for a file at the beginning, so we will not have to deal with latency during addBlock()
 * In memory files (1 of the 3 replicas always in memory). 
    * This is just a subset of caching, so we probably will not have to worry about this
+   * Perhaps we could build a form of paging similar to databases that will allow clients to store more "In-Memory files" than the memory limitations of the system
 * Cross cluster replication
    * Automatically replicate one HDFS cluster's data to another
 * Perhaps optimizing for certain applications
