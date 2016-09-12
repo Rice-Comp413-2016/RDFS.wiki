@@ -18,6 +18,18 @@ The namenode periodically receives both heartbeats and blockreports from the dat
 
 Since there isn't really a "startup manager", this operation will be decoupled from the conception of a manager, and thus operation log people would have the same ability to replay the edit log onto an image. 
 
+* Why does it wait 30 seconds before going out of safe mode? What does it do in that time?
+
+I cannot find any documentation for why this is a feature. It does the same thing, i.e. accepting blockreports and heartbeats from datanodes.
+
+* Does the client have any sort of access to the filesystem while the name node is in safemode? Can it still read files in safe mode?
+
+Yes. Safemode essentially means that the filesystem is read-only, so client reads are permitted.
+
+* What will happen if a client tries to create or modify a file while in safe mode? will the operations be discarded? Or will they be queued to be processed after the name node is out of safe mode?
+
+There is no mention of queuing/saving -- it appears that all such requests are just rejected until the filesystem has left safemode.
+
 ## Questions
 
 ## Classes
@@ -37,8 +49,3 @@ http://www.aosabook.org/en/hdfs.html
 http://blog.cloudera.com/blog/2009/07/file-appends-in-hdfs/
 
 ## Comments
-###Abhishek's Comments
-* Why does it wait 30 seconds before going out of safe mode? What does it do in that time?
-* Does the client have any sort of access to the filesystem while the name node is in safemode? Can it still read files in safe mode?
-* What will happen if a client tries to create or modify a file while in safe mode? will the operations be discarded? Or will they be queued to be processed after the name node is out of safe mode?
-
