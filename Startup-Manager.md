@@ -1,3 +1,5 @@
+## By Kyler
+
 ## Overview
 On startup, a namenode does the following operations in order (note that this is all in safe mode, a mode which means the filesystem does not do any data block replication or deletion):
 
