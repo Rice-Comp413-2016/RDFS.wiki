@@ -12,6 +12,9 @@ After the conditions of step 4 are satisfied, the system exits safemode after wa
 
 A block report contains the block ID [unique id which identifies a block], the generation stamp [an integer that is incremented each time the block is appended to, to track versions] and the length [the size of the file] for each block replica the server hosts.
 
+## Questions
+
+
 * How do the datanodes know that they should send you their block reports...do you request them? 
 
 The namenode periodically receives both heartbeats and blockreports from the datanodes, thus there is no special method through which a namenode "requests" blockreports. The datanodes should be sending them periodically regardless of whether or not the namenode is down or up, so when the namenode comes back online it'll start receiving the blockreports again.
@@ -31,8 +34,6 @@ Yes. Safemode essentially means that the filesystem is read-only, so client read
 * What will happen if a client tries to create or modify a file while in safe mode? will the operations be discarded? Or will they be queued to be processed after the name node is out of safe mode?
 
 There is no mention of queuing/saving -- it appears that all such requests are just rejected until the filesystem has left safemode.
-
-## Questions
 
 ## Classes
 
