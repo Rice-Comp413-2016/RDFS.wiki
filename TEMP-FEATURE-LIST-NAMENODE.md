@@ -20,11 +20,16 @@ OUT:
 
 POTENTIAL FEATURES:
 * Async Operations
-* Tiered Storage (wtf is this)
+* Tiered Storage. Have a much smarter policy of placing data considering the underlying storage media (SSD vs disk)
 * Create a file with a specific size 
    * What if the file needs to be bigger than the specified size? 
-* In memory files (1 of the 3 replicas always in memory)
-
+   * Preallocate chunks for a file at the beginning, so we will not have to deal with latency during addBlock()
+* In memory files (1 of the 3 replicas always in memory). 
+   * This is just a subset of caching, so we probably will not have to worry about this
+* Cross cluster replication
+   * Automatically replicate one HDFS cluster's data to another
+* Perhaps optimizing for certain applications
+   * Such as using HDFS as a pure archival storage. Low read (possibly write) throughput and extremely low disk utilization.
 
 KINDA FEATURES:
 * Immutable paths (no renames, deletes...?)
