@@ -18,4 +18,4 @@ Client removes a CacheDirective
 Similar to the case of adding a CacheDirective, the CacheManager removes the CacheDirective from the list and issues commands to uncache the relevant blocks. 
 
 ## Resources
-* https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-hdfs/CentralizedCacheManagement.html#Cache_directive
+* https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-hdfs/CentralizedCacheManagement.html
