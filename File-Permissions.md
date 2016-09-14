@@ -13,8 +13,8 @@ File permissions in HDFS provide base-level file system confidentiality. Multipl
 ...
 
 # In Code
- * (FsAction _(broken link)_)[https://]
- * (FsPermission _(broken link)_)[https://]
- * (ACLx Objects _(broken link)_)[https://]
- * (Kerberos Tokens _(broken link)_)[https://]
+ * (FsAction _(broken link)_)[https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions]
+ * (FsPermission _(broken link)_)[https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions]
+ * (ACLx Objects _(broken link)_)[https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions]
+ * (Kerberos Tokens _(broken link)_)[https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions]
 ...
