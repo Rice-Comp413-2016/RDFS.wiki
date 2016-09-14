@@ -21,6 +21,8 @@ An additional level of file system confidentiality may be obtained by using Kerb
 # In Code
  * [FsAction](https://github.com/apache/hadoop/blob/trunk/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/permission/FsAction.java)
  * [FsPermission](https://github.com/apache/hadoop/blob/trunk/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/permission/FsPermission.java)
- * [ACLx Objects - _broken_](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions)
+ * [AclEntry](https://github.com/apache/hadoop/blob/trunk/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/permission/AclEntry.java)
+ * [AclEntryType](https://github.com/apache/hadoop/blob/trunk/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/permission/AclEntryType.java)
+ * [AclUtil](https://github.com/apache/hadoop/blob/trunk/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/permission/AclUtil.java)
  * [Kerberos Tokens - _broken_](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions)
 ...
