@@ -13,4 +13,8 @@ File permissions in HDFS provide base-level file system confidentiality. Multipl
 ...
 
 # In Code
+ * (FsAction _(broken link)_)[]
+ * (FsPermission _(broken link)_)[]
+ * (ACLx Objects _(broken link)_)[]
+ * (Kerberos Tokens _(broken link)_)[]
 ...
