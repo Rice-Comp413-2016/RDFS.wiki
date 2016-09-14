@@ -7,6 +7,7 @@
         * [Heartbeats](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Heartbeats)
         * [DataNode Commands](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Commands)
         * [Block Reports](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Block-Reports)
+        * [File Permissions](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/File-Permissions)
     * [NameNode](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/NameNode-Overview)
         * [Glossary](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Glossary)
         * Specification
