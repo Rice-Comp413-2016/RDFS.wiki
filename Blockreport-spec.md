@@ -1,4 +1,4 @@
-* Kyler
+* Blockreport Spec (Kyler)
 
 * What is is it/What does it do
    * A message from the datanodes to the namenode letting it, the namenode, know what blocks that datanode has. It helps the namenode maintain knowledge of where blocks are, if they're out of date, etc.
