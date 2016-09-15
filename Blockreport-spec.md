@@ -2,12 +2,10 @@
 
 * What is is it/What does it do
    * A message from the datanodes to the namenode letting it, the namenode, know what blocks that datanode has. It helps the namenode maintain knowledge of where blocks are, if they're out of date, etc.
-* How is it used
-   * 
 * Why does it matter
-   * 
+   * The namenode has no other way of knowing what is changing in the namespace if there is not a way for the datanodes to communicate changes to the namenode.
 * How it works
-   * 
+   * Upon the initial handshake between a namenode and a datanode, the datanode shall immediately send a blockreport, and then will continue doing so every six hours, so long as communication remains open between the datanode and the namenode.
 * Performance concerns
    * None. This is a lightweight message, containing only what is needed for the namenode to maintain knowledge of the states of the various datanodes.
 * Additional (staleness/corruption)
