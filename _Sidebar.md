@@ -23,6 +23,7 @@
             * [Startup Manager](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Startup-Manager)
             * [NameNode Metrics](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Metrics)
          * Specification
+            * [Lease spec](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Lease-spec)
     * DataNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
