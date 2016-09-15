@@ -25,6 +25,7 @@
          * Specification
             * [Lease spec](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Leases-spec)
             * [Blockreport spec](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Blockreport-spec)
+            * [Namespace ops spec](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/Namespace-ops-spec)
     * DataNode
         * [Teams and Structure](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Teams-and-Structure)
         * [Overview](https://github.com/Rice-Comp413-2016/Rice-HDFS/wiki/DataNode-Overview)
